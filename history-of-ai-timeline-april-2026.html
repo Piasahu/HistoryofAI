@@ -1,0 +1,3498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI History | Bilingual Interactive Timeline</title>
+    <meta
+      name="description"
+      content="A bilingual English/Spanish dashboard exploring the history of artificial intelligence with a clickable timeline, era breakdowns, people in focus, and resource links."
+    />
+    <style>
+      :root {
+        --bg: #07121b;
+        --bg-soft: #0d1d29;
+        --panel: rgba(10, 25, 37, 0.9);
+        --panel-soft: rgba(255, 255, 255, 0.05);
+        --panel-strong: rgba(11, 30, 45, 0.94);
+        --line: rgba(255, 255, 255, 0.1);
+        --text: #f0f6f5;
+        --muted: #acc2c8;
+        --teal: #1fb8a6;
+        --cyan: #62c8ff;
+        --gold: #ffbf47;
+        --coral: #ff7a62;
+        --green: #89d17e;
+        --shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --radius-sm: 12px;
+        --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        --sans: "Aptos", "Segoe UI", "Helvetica Neue", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--sans);
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(31, 184, 166, 0.15), transparent 24%),
+          radial-gradient(circle at 85% 14%, rgba(255, 191, 71, 0.16), transparent 20%),
+          radial-gradient(circle at 18% 82%, rgba(98, 200, 255, 0.12), transparent 20%),
+          linear-gradient(180deg, #061018 0%, #08131c 38%, #0b1721 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 34px 34px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 90%);
+      }
+
+      a {
+        color: #a6e1ff;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+      }
+
+      a:hover {
+        color: #ddf4ff;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: var(--serif);
+        letter-spacing: -0.03em;
+      }
+
+      code,
+      pre {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      }
+
+      code {
+        padding: 0.14em 0.42em;
+        border-radius: 0.5em;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffe5aa;
+      }
+
+      pre code {
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        color: inherit;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .page-shell {
+        width: min(1480px, calc(100vw - 28px));
+        margin: 20px auto 54px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.92fr);
+        gap: 18px;
+        padding: 32px;
+        border-radius: var(--radius-xl);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background:
+          linear-gradient(135deg, rgba(6, 20, 31, 0.97), rgba(15, 42, 59, 0.94)),
+          linear-gradient(45deg, rgba(255, 191, 71, 0.12), transparent);
+        box-shadow: var(--shadow);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -8% -22% auto;
+        width: 440px;
+        height: 440px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(98, 200, 255, 0.18), transparent 66%);
+      }
+
+      .hero-topline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .eyebrow {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 12px;
+        font-weight: 700;
+        color: #9fd7d3;
+      }
+
+      .lang-toggle {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .lang-btn,
+      .nav-link,
+      .preview-btn,
+      .filter-chip,
+      .link-pill,
+      .cta-button,
+      .control-button,
+      .explore-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .lang-btn:hover,
+      .nav-link:hover,
+      .preview-btn:hover,
+      .filter-chip:hover,
+      .link-pill:hover,
+      .cta-button:hover,
+      .control-button:hover,
+      .explore-button:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .lang-btn.active,
+      .filter-chip.active,
+      .preview-btn.active {
+        background: linear-gradient(135deg, rgba(31, 184, 166, 0.28), rgba(98, 200, 255, 0.18));
+        border-color: rgba(98, 200, 255, 0.4);
+        box-shadow: 0 0 0 1px rgba(98, 200, 255, 0.14) inset;
+      }
+
+      .hero h1 {
+        margin-top: 14px;
+        font-size: clamp(2.8rem, 6vw, 4.7rem);
+        line-height: 0.96;
+      }
+
+      .hero p {
+        margin: 16px 0 0;
+        max-width: 72ch;
+        color: #deebee;
+        line-height: 1.74;
+        font-size: 1.03rem;
+      }
+
+      .preview-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .preview-btn {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .preview-btn::before,
+      .explore-button::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-120%);
+        background: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.26) 44%, transparent 70%);
+        animation: shine 4.8s linear infinite;
+      }
+
+      .hero-preview-card,
+      .metric-card,
+      .section-card,
+      .table-card,
+      .spotlight-card,
+      .era-card,
+      .theme-card,
+      .driver-card,
+      .future-card,
+      .resource-card {
+        border-radius: var(--radius-xl);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-preview-card {
+        position: relative;
+        z-index: 1;
+        margin-top: 18px;
+        padding: 18px 20px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-preview-card h3 {
+        font-size: 1.4rem;
+      }
+
+      .hero-preview-card p {
+        margin-top: 10px;
+        font-size: 0.98rem;
+      }
+
+      .hero-preview-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .meta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #dbedf1;
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+
+      .metric-card {
+        padding: 18px;
+        background: rgba(248, 250, 251, 0.08);
+      }
+
+      .metric-label {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #a5c8d0;
+      }
+
+      .metric-value {
+        margin-top: 10px;
+        font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .metric-sub {
+        margin-top: 8px;
+        color: #d0dee3;
+        line-height: 1.56;
+        font-size: 0.95rem;
+      }
+
+      .sticky-nav {
+        position: sticky;
+        top: 10px;
+        z-index: 18;
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(8, 24, 37, 0.82);
+        backdrop-filter: blur(16px);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .section-card {
+        margin-top: 20px;
+        padding: 28px;
+        background: linear-gradient(180deg, rgba(10, 25, 38, 0.88), rgba(8, 22, 33, 0.94));
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 18px;
+      }
+
+      .section-kicker {
+        color: #9fd0d9;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .section-header h2 {
+        margin-top: 6px;
+        font-size: clamp(1.95rem, 4vw, 2.7rem);
+      }
+
+      .section-intro {
+        margin: 8px 0 0;
+        max-width: 76ch;
+        color: var(--muted);
+        line-height: 1.72;
+      }
+
+      .section-tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .timeline-controls {
+        display: grid;
+        grid-template-columns: minmax(240px, 340px) 1fr;
+        gap: 16px;
+        align-items: start;
+        margin-top: 20px;
+      }
+
+      .search-wrap input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+
+      .search-wrap input::placeholder {
+        color: #8aa3aa;
+      }
+
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .timeline-layout,
+      .themes-layout,
+      .future-layout {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: minmax(0, 1.56fr) minmax(320px, 0.82fr);
+        margin-top: 18px;
+      }
+
+      .table-card,
+      .spotlight-card,
+      .theme-card,
+      .driver-card,
+      .future-card,
+      .resource-card,
+      .era-card {
+        background: rgba(255, 255, 255, 0.04);
+        overflow: hidden;
+      }
+
+      .table-toolbar,
+      .spotlight-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .table-wrap {
+        overflow: auto;
+      }
+
+      table {
+        width: 100%;
+        min-width: 940px;
+        border-collapse: collapse;
+      }
+
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 14px 16px;
+        text-align: left;
+        background: rgba(8, 24, 37, 0.96);
+        border-bottom: 1px solid var(--line);
+        color: #dff0f4;
+        font-size: 0.92rem;
+      }
+
+      tbody tr {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      tbody tr.data-row {
+        cursor: pointer;
+        transition: background 140ms ease;
+      }
+
+      tbody tr.data-row:hover,
+      tbody tr.data-row.active {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      tbody td {
+        padding: 16px;
+        vertical-align: top;
+        line-height: 1.58;
+      }
+
+      .era-divider td {
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.04);
+        color: #bee0df;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .year-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        font-weight: 700;
+      }
+
+      .year-button.pivotal {
+        background: linear-gradient(135deg, rgba(255, 191, 71, 0.22), rgba(255, 122, 98, 0.18));
+        border-color: rgba(255, 191, 71, 0.32);
+      }
+
+      .row-title {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+
+      .mini-copy {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .resource-stack,
+      .resource-links,
+      .spotlight-links,
+      .person-links,
+      .footer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .explore-button {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, rgba(255, 191, 71, 0.28), rgba(98, 200, 255, 0.18));
+        border-color: rgba(255, 191, 71, 0.4);
+        box-shadow:
+          0 0 0 1px rgba(255, 191, 71, 0.16) inset,
+          0 0 18px rgba(255, 191, 71, 0.18);
+        animation: pulse 2.6s ease-in-out infinite;
+      }
+
+      .spotlight-card {
+        position: sticky;
+        top: 104px;
+        align-self: start;
+      }
+
+      .spotlight-body {
+        padding: 22px;
+      }
+
+      .spotlight-year {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-weight: 700;
+      }
+
+      .spotlight-body h3 {
+        margin-top: 16px;
+        font-size: 1.72rem;
+      }
+
+      .spotlight-text {
+        margin-top: 10px;
+        color: #d7e5e9;
+        line-height: 1.76;
+      }
+
+      .spotlight-grid,
+      .metrics-grid,
+      .drivers-grid,
+      .resources-grid,
+      .people-grid,
+      .future-points {
+        display: grid;
+        gap: 14px;
+      }
+
+      .spotlight-grid {
+        margin-top: 18px;
+      }
+
+      .info-block {
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .info-block strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .person-card {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 12px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .avatar,
+      .avatar-fallback {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+      }
+
+      .avatar {
+        object-fit: cover;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .avatar-fallback {
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(31, 184, 166, 0.2), rgba(98, 200, 255, 0.18));
+        font-weight: 800;
+      }
+
+      .person-name {
+        font-weight: 700;
+      }
+
+      .person-role {
+        margin-top: 4px;
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 0.93rem;
+      }
+
+      .utility-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .era-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .eras-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .era-card {
+        padding: 22px;
+      }
+
+      .era-summary {
+        margin: 10px 0 14px;
+        color: var(--muted);
+        line-height: 1.72;
+      }
+
+      .sub-event {
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.04);
+        overflow: hidden;
+      }
+
+      .sub-event + .sub-event {
+        margin-top: 10px;
+      }
+
+      .sub-event summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 16px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sub-event summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .summary-main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .year-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 74px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-weight: 700;
+      }
+
+      .summary-chevron {
+        color: #9ecad0;
+        transition: transform 160ms ease;
+      }
+
+      details[open] .summary-chevron {
+        transform: rotate(90deg);
+      }
+
+      .sub-event-content {
+        padding: 0 18px 18px;
+        color: #d9e7eb;
+        line-height: 1.72;
+      }
+
+      .deep-dive {
+        margin: 16px 0 0;
+        padding: 16px 18px;
+        border-left: 4px solid rgba(255, 191, 71, 0.7);
+        border-radius: 0 18px 18px 0;
+        background: rgba(255, 191, 71, 0.07);
+        line-height: 1.72;
+      }
+
+      .themes-layout {
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      }
+
+      .theme-card,
+      .future-card,
+      .driver-card,
+      .resource-card {
+        padding: 22px;
+      }
+
+      .theme-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .theme-table th,
+      .theme-table td {
+        padding: 12px 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .theme-table th {
+        color: #dff1f4;
+        font-size: 0.92rem;
+      }
+
+      .progress-box {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .progress-box pre {
+        margin: 0;
+        color: #d4e8ea;
+        line-height: 1.7;
+        white-space: pre-wrap;
+      }
+
+      .drivers-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .driver-card p,
+      .resource-card p,
+      .future-copy {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.72;
+      }
+
+      .future-layout {
+        grid-template-columns: minmax(0, 1.14fr) minmax(320px, 0.86fr);
+      }
+
+      .future-points {
+        grid-template-columns: 1fr;
+      }
+
+      .future-point {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .future-point strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .resources-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .resource-header {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .resource-icon {
+        font-size: 1.35rem;
+      }
+
+      .footer-card {
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .footer-actions {
+        justify-content: center;
+      }
+
+      .footer-cta {
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(31, 184, 166, 0.26), rgba(255, 191, 71, 0.18));
+        border: 1px solid rgba(255, 191, 71, 0.28);
+        box-shadow: 0 0 24px rgba(31, 184, 166, 0.12);
+      }
+
+      .top-link {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 24;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      @keyframes shine {
+        0% {
+          transform: translateX(-120%);
+        }
+        100% {
+          transform: translateX(140%);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 1px rgba(255, 191, 71, 0.16) inset,
+            0 0 12px rgba(255, 191, 71, 0.14);
+        }
+        50% {
+          box-shadow:
+            0 0 0 1px rgba(255, 191, 71, 0.22) inset,
+            0 0 24px rgba(255, 191, 71, 0.26);
+        }
+      }
+
+      @media (max-width: 1160px) {
+        .hero,
+        .timeline-layout,
+        .themes-layout,
+        .future-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .spotlight-card {
+          position: static;
+        }
+
+        .drivers-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .page-shell {
+          width: min(100vw - 14px, 100%);
+          margin: 10px auto 40px;
+        }
+
+        .hero,
+        .section-card {
+          padding: 20px;
+          border-radius: 24px;
+        }
+
+        .sticky-nav {
+          position: static;
+        }
+
+        .timeline-controls,
+        .drivers-grid,
+        .resources-grid,
+        .people-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .top-link {
+          right: 12px;
+          bottom: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero" id="top">
+        <div>
+          <div class="hero-topline">
+            <p class="eyebrow" id="heroEyebrow"></p>
+            <div class="lang-toggle" aria-label="Language toggle">
+              <button class="lang-btn" id="langEn" type="button" data-lang="en">English</button>
+              <button class="lang-btn" id="langEs" type="button" data-lang="es">Español</button>
+            </div>
+          </div>
+
+          <h1 id="heroTitle"></h1>
+          <p id="heroIntro1"></p>
+          <p id="heroIntro2"></p>
+
+          <div class="preview-buttons" id="previewButtons"></div>
+          <div class="hero-preview-card" id="heroPreview"></div>
+        </div>
+
+        <div class="hero-side" id="heroMetrics"></div>
+      </header>
+
+      <nav class="sticky-nav">
+        <div class="nav-links" id="navLinks"></div>
+      </nav>
+
+      <section class="section-card" id="timeline">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" id="timelineKicker"></div>
+            <h2 id="timelineTitle"></h2>
+            <p class="section-intro" id="timelineIntro"></p>
+          </div>
+        </div>
+
+        <div class="timeline-controls">
+          <div class="search-wrap">
+            <label class="section-kicker" id="searchLabel" for="timelineSearch"></label>
+            <input id="timelineSearch" type="search" />
+          </div>
+          <div>
+            <div class="section-kicker" id="filterLabel"></div>
+            <div class="filter-row" id="filterRow"></div>
+          </div>
+        </div>
+
+        <div class="timeline-layout">
+          <div class="table-card">
+            <div class="table-toolbar">
+              <div>
+                <strong id="tableToolbarTitle"></strong>
+                <div class="muted" id="tableResultCount"></div>
+              </div>
+              <button class="explore-button" id="exploreButton" type="button"></button>
+            </div>
+            <div class="table-wrap">
+              <table aria-label="AI timeline">
+                <thead>
+                  <tr>
+                    <th id="tableHeadYear"></th>
+                    <th id="tableHeadEvent"></th>
+                    <th id="tableHeadFigures"></th>
+                    <th id="tableHeadImpact"></th>
+                    <th id="tableHeadResources"></th>
+                  </tr>
+                </thead>
+                <tbody id="timelineBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="spotlight-card">
+            <div class="spotlight-toolbar">
+              <div><strong id="spotlightToolbarTitle"></strong></div>
+              <div class="muted" id="spotlightToolbarHint"></div>
+            </div>
+            <div class="spotlight-body" id="spotlightBody"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-card" id="eras">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" id="erasKicker"></div>
+            <h2 id="erasTitle"></h2>
+            <p class="section-intro" id="erasIntro"></p>
+          </div>
+          <div class="era-controls">
+            <button class="control-button" id="expandAllButton" type="button"></button>
+            <button class="control-button" id="collapseAllButton" type="button"></button>
+          </div>
+        </div>
+        <div class="eras-grid" id="erasGrid"></div>
+      </section>
+
+      <section class="section-card" id="themes">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" id="themesKicker"></div>
+            <h2 id="themesTitle"></h2>
+            <p class="section-intro" id="themesIntro"></p>
+          </div>
+          <div class="section-tag-row">
+            <div class="section-tag" id="infographicsLabel"></div>
+            <a class="cta-button" href="https://os-world.github.io/" id="benchmarkButton"></a>
+          </div>
+        </div>
+
+        <div class="themes-layout">
+          <article class="theme-card">
+            <h3 id="themesTableTitle"></h3>
+            <table class="theme-table">
+              <thead>
+                <tr>
+                  <th id="themeHeadParadigm"></th>
+                  <th id="themeHeadIdea"></th>
+                  <th id="themeHeadTools"></th>
+                  <th id="themeHeadStrengths"></th>
+                  <th id="themeHeadWeaknesses"></th>
+                </tr>
+              </thead>
+              <tbody id="themeTableBody"></tbody>
+            </table>
+          </article>
+
+          <article class="theme-card">
+            <h3 id="progressTitle"></h3>
+            <div class="progress-box">
+              <pre id="progressBlock"></pre>
+            </div>
+            <p class="section-intro" style="margin-top: 14px;" id="progressIntro"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-card" id="drivers">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" id="driversKicker"></div>
+            <h2 id="driversTitle"></h2>
+            <p class="section-intro" id="driversIntro"></p>
+          </div>
+        </div>
+        <div class="drivers-grid" id="driversGrid"></div>
+      </section>
+
+      <section class="section-card" id="future">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" id="futureKicker"></div>
+            <h2 id="futureTitle"></h2>
+            <p class="section-intro" id="futureIntro"></p>
+          </div>
+        </div>
+
+        <div class="future-layout">
+          <article class="future-card">
+            <div class="future-copy" id="futureCopy"></div>
+          </article>
+          <aside class="future-card">
+            <h3 id="futurePointsTitle"></h3>
+            <div class="future-points" id="futurePoints"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-card" id="resources">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" id="resourcesKicker"></div>
+            <h2 id="resourcesTitle"></h2>
+            <p class="section-intro" id="resourcesIntro"></p>
+          </div>
+        </div>
+
+        <div class="resources-grid" id="resourcesGrid"></div>
+
+        <div class="footer-card">
+          <div class="footer-actions">
+            <a class="cta-button footer-cta" href="https://youtu.be/c5jhT3yIF3E" id="footerCta"></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <a class="link-pill top-link" href="#top" id="backToTop"></a>
+
+    <script>
+      const peopleCatalog = {
+        samAltman: {
+          name: "Sam Altman",
+          role: {
+            en: "OpenAI CEO, closely tied to ChatGPT, GPT-4, and frontier-model commercialization.",
+            es: "CEO de OpenAI, muy ligado a ChatGPT, GPT-4 y la comercialización de modelos de frontera."
+          },
+          image:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Sam%20Altman%20in%202009%20%28cropped%29.jpg?width=280",
+          link: "https://en.wikipedia.org/wiki/Sam_Altman"
+        },
+        darioAmodei: {
+          name: "Dario Amodei",
+          role: {
+            en: "Anthropic CEO, central to Claude, constitutional AI, and the AI safety debate.",
+            es: "CEO de Anthropic, figura central en Claude, la IA constitucional y el debate sobre seguridad."
+          },
+          image:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Dario%20Amodei%20at%20TechCrunch%20Disrupt%202023%2002.jpg?width=280",
+          link: "https://en.wikipedia.org/wiki/Dario_Amodei"
+        },
+        demisHassabis: {
+          name: "Demis Hassabis",
+          role: {
+            en: "Google DeepMind leader, key to AlphaGo, AlphaFold, Gemini, and AI-for-science.",
+            es: "Líder de Google DeepMind, clave en AlphaGo, AlphaFold, Gemini y la IA para la ciencia."
+          },
+          image:
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Demis%20Hassabis%20in%202025%20by%20Christopher%20Michel.jpg?width=280",
+          link: "https://en.wikipedia.org/wiki/Demis_Hassabis"
+        },
+        feifeiLi: {
+          name: "Fei-Fei Li",
+          role: {
+            en: "ImageNet creator and one of the most influential figures in modern computer vision.",
+            es: "Creadora de ImageNet y una de las figuras más influyentes de la visión por computador moderna."
+          },
+          link: "https://en.wikipedia.org/wiki/Fei-Fei_Li"
+        },
+        geoffreyHinton: {
+          name: "Geoffrey Hinton",
+          role: {
+            en: "Pioneer of backpropagation and deep learning.",
+            es: "Pionero de la retropropagación y del aprendizaje profundo."
+          },
+          link: "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
+        },
+        yoshuaBengio: {
+          name: "Yoshua Bengio",
+          role: {
+            en: "Deep learning pioneer and influential voice in AI safety.",
+            es: "Pionero del aprendizaje profundo y voz influyente en seguridad de IA."
+          },
+          link: "https://en.wikipedia.org/wiki/Yoshua_Bengio"
+        },
+        yannLeCun: {
+          name: "Yann LeCun",
+          role: {
+            en: "Convolutional network pioneer and major public advocate for open AI research.",
+            es: "Pionero de las redes convolucionales y defensor público importante de la investigación abierta en IA."
+          },
+          link: "https://en.wikipedia.org/wiki/Yann_LeCun"
+        },
+        ilyaSutskever: {
+          name: "Ilya Sutskever",
+          role: {
+            en: "Key technical leader behind modern OpenAI model development.",
+            es: "Líder técnico clave detrás del desarrollo de modelos modernos de OpenAI."
+          },
+          link: "https://en.wikipedia.org/wiki/Ilya_Sutskever"
+        },
+        elonMusk: {
+          name: "Elon Musk",
+          role: {
+            en: "xAI founder, associated with Grok and the public race over frontier models.",
+            es: "Fundador de xAI, asociado con Grok y con la carrera pública por los modelos de frontera."
+          },
+          link: "https://en.wikipedia.org/wiki/Elon_Musk"
+        },
+        aravindSrinivas: {
+          name: "Aravind Srinivas",
+          role: {
+            en: "Perplexity CEO, associated with search-native AI and computer-use workflows.",
+            es: "CEO de Perplexity, asociado con la IA nativa de búsqueda y los flujos de trabajo con uso del computador."
+          },
+          link: "https://en.wikipedia.org/wiki/Aravind_Srinivas"
+        },
+        markZuckerberg: {
+          name: "Mark Zuckerberg",
+          role: {
+            en: "Meta CEO, central to the Llama open-weight ecosystem.",
+            es: "CEO de Meta, central en el ecosistema abierto de Llama."
+          },
+          link: "https://en.wikipedia.org/wiki/Mark_Zuckerberg"
+        }
+      };
+
+      const milestones = [
+        {
+          id: 1,
+          year: "1943",
+          era: "foundations",
+          pivotal: false,
+          title: {
+            en: "Artificial neuron model",
+            es: "Modelo de neurona artificial"
+          },
+          figures: {
+            en: "Warren McCulloch, Walter Pitts, neural logic",
+            es: "Warren McCulloch, Walter Pitts, lógica neuronal"
+          },
+          impact: {
+            en: "Made it plausible to describe intelligence with computational building blocks.",
+            es: "Hizo plausible describir la inteligencia con bloques computacionales."
+          },
+          detail: {
+            en: "The McCulloch-Pitts neuron is one of AI's deepest origin points: it frames a neuron-like unit as something mathematical and composable.",
+            es: "La neurona de McCulloch-Pitts es uno de los orígenes más profundos de la IA: presenta una unidad tipo neurona como algo matemático y combinable."
+          },
+          resources: [
+            { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Artificial_neuron" }
+          ],
+          people: []
+        },
+        {
+          id: 2,
+          year: "1950",
+          era: "foundations",
+          pivotal: false,
+          title: {
+            en: "Turing proposes the imitation game",
+            es: "Turing propone el juego de imitación"
+          },
+          figures: {
+            en: "Alan Turing, behavioral test for machine intelligence",
+            es: "Alan Turing, prueba conductual de inteligencia de máquinas"
+          },
+          impact: {
+            en: "Shifted the debate from metaphysics to observable behavior.",
+            es: "Desplazó el debate de la metafísica al comportamiento observable."
+          },
+          detail: {
+            en: "Turing's move was radical: instead of arguing forever about thought, he reframed intelligence as something testable in practice.",
+            es: "El movimiento de Turing fue radical: en lugar de debatir eternamente sobre el pensamiento, reformuló la inteligencia como algo comprobable en la práctica."
+          },
+          resources: [
+            { label: "Paper", url: "https://academic.oup.com/mind/article/LIX/236/433/986238" },
+            { label: "Turing Test", url: "https://en.wikipedia.org/wiki/Turing_test" }
+          ],
+          people: []
+        },
+        {
+          id: 3,
+          year: "1956",
+          era: "birth",
+          pivotal: true,
+          title: {
+            en: "Dartmouth Conference, the official birth of AI",
+            es: "Conferencia de Dartmouth, el nacimiento oficial de la IA"
+          },
+          figures: {
+            en: "John McCarthy, Marvin Minsky, Claude Shannon, Nathaniel Rochester",
+            es: "John McCarthy, Marvin Minsky, Claude Shannon, Nathaniel Rochester"
+          },
+          impact: {
+            en: "Named the field and set its early research agenda.",
+            es: "Nombró al campo y definió su agenda de investigación inicial."
+          },
+          detail: {
+            en: "Dartmouth gave artificial intelligence both a name and a founding confidence: that learning, language, abstraction, and reasoning could be simulated.",
+            es: "Dartmouth dio a la inteligencia artificial tanto un nombre como una confianza fundacional: que el aprendizaje, el lenguaje, la abstracción y el razonamiento podían simularse."
+          },
+          resources: [
+            { label: "Workshop", url: "https://en.wikipedia.org/wiki/Dartmouth_workshop" },
+            {
+              label: "Proposal PDF",
+              url: "https://commons.wikimedia.org/wiki/File:A_Proposal_for_the_Dartmouth_Summer_Research_Project_on_Artificial_Intelligence,_by_John_McCarthy_et_al,_1955.pdf"
+            }
+          ],
+          people: []
+        },
+        {
+          id: 4,
+          year: "1958",
+          era: "birth",
+          pivotal: false,
+          title: {
+            en: "Perceptron unveiled",
+            es: "Se presenta el perceptrón"
+          },
+          figures: {
+            en: "Frank Rosenblatt, trainable pattern recognition",
+            es: "Frank Rosenblatt, reconocimiento de patrones entrenable"
+          },
+          impact: {
+            en: "Put learning from examples into the public imagination.",
+            es: "Instaló en la imaginación pública la idea de aprender a partir de ejemplos."
+          },
+          detail: {
+            en: "The perceptron made machine learning feel real to a wider audience, even though its limits later became a major controversy.",
+            es: "El perceptrón hizo que el aprendizaje automático pareciera real para un público más amplio, aunque sus límites se convirtieron después en una gran controversia."
+          },
+          resources: [
+            { label: "Perceptron", url: "https://en.wikipedia.org/wiki/Perceptron" }
+          ],
+          people: []
+        },
+        {
+          id: 5,
+          year: "1966",
+          era: "birth",
+          pivotal: false,
+          title: {
+            en: "ELIZA simulates conversation",
+            es: "ELIZA simula una conversación"
+          },
+          figures: {
+            en: "Joseph Weizenbaum, pattern-matching chatbot",
+            es: "Joseph Weizenbaum, chatbot basado en coincidencia de patrones"
+          },
+          impact: {
+            en: "Showed how easily humans project understanding onto text.",
+            es: "Mostró lo fácil que es proyectar comprensión humana sobre el texto."
+          },
+          detail: {
+            en: "ELIZA was technically simple, yet socially powerful. It foreshadowed the emotional and psychological pull of later chat systems.",
+            es: "ELIZA era técnicamente simple, pero socialmente poderosa. Anticipó la atracción emocional y psicológica de los sistemas conversacionales posteriores."
+          },
+          resources: [
+            { label: "ELIZA", url: "https://en.wikipedia.org/wiki/ELIZA" }
+          ],
+          people: []
+        },
+        {
+          id: 6,
+          year: "1969",
+          era: "birth",
+          pivotal: false,
+          title: {
+            en: "Shakey and early-limit realism",
+            es: "Shakey y el realismo sobre los límites iniciales"
+          },
+          figures: {
+            en: "Shakey robot, symbolic planning, perceptron critique",
+            es: "Robot Shakey, planificación simbólica, crítica al perceptrón"
+          },
+          impact: {
+            en: "Revealed the gap between elegant toy systems and messy reality.",
+            es: "Reveló la brecha entre sistemas elegantes de laboratorio y la realidad compleja."
+          },
+          detail: {
+            en: "Shakey showed that symbolic planning could work in restricted worlds, while criticisms of early neural nets underlined how far the field still had to go.",
+            es: "Shakey mostró que la planificación simbólica podía funcionar en mundos restringidos, mientras que las críticas a las primeras redes neuronales subrayaron cuánto faltaba por recorrer."
+          },
+          resources: [
+            { label: "Shakey", url: "https://en.wikipedia.org/wiki/Shakey_the_robot" }
+          ],
+          people: []
+        },
+        {
+          id: 7,
+          year: "1974",
+          era: "winters",
+          pivotal: false,
+          title: {
+            en: "First AI winter",
+            es: "Primer invierno de la IA"
+          },
+          figures: {
+            en: "Funding cuts, unrealistic promises, limited compute",
+            es: "Recortes de financiación, promesas poco realistas, cómputo limitado"
+          },
+          impact: {
+            en: "Forced the field to confront how weak early systems really were.",
+            es: "Obligó al campo a enfrentar lo débiles que eran realmente los sistemas tempranos."
+          },
+          detail: {
+            en: "The first AI winter arrived when bold predictions collided with weak hardware, sparse data, and brittle methods.",
+            es: "El primer invierno de la IA llegó cuando las predicciones ambiciosas chocaron con hardware débil, pocos datos y métodos frágiles."
+          },
+          resources: [
+            { label: "AI Winter", url: "https://en.wikipedia.org/wiki/AI_winter" }
+          ],
+          people: []
+        },
+        {
+          id: 8,
+          year: "1980",
+          era: "winters",
+          pivotal: false,
+          title: {
+            en: "Expert systems boom",
+            es: "Boom de los sistemas expertos"
+          },
+          figures: {
+            en: "XCON, rule engines, enterprise AI",
+            es: "XCON, motores de reglas, IA empresarial"
+          },
+          impact: {
+            en: "Made AI commercially respectable in narrow settings.",
+            es: "Hizo que la IA fuera comercialmente respetable en contextos estrechos."
+          },
+          detail: {
+            en: "Expert systems showed that AI could create value when the problem was stable, explicit, and full of human rules.",
+            es: "Los sistemas expertos mostraron que la IA podía crear valor cuando el problema era estable, explícito y lleno de reglas humanas."
+          },
+          resources: [
+            { label: "XCON", url: "https://en.wikipedia.org/wiki/XCON" },
+            { label: "Expert Systems", url: "https://en.wikipedia.org/wiki/Expert_system" }
+          ],
+          people: []
+        },
+        {
+          id: 9,
+          year: "1986",
+          era: "winters",
+          pivotal: false,
+          title: {
+            en: "Backpropagation revival",
+            es: "Renacimiento de la retropropagación"
+          },
+          figures: {
+            en: "David Rumelhart, Geoffrey Hinton, Ronald Williams",
+            es: "David Rumelhart, Geoffrey Hinton, Ronald Williams"
+          },
+          impact: {
+            en: "Reopened the neural-network path that later became deep learning.",
+            es: "Reabrió el camino de las redes neuronales que luego se convirtió en aprendizaje profundo."
+          },
+          detail: {
+            en: "Backpropagation gave multilayer networks a practical learning recipe and kept connectionism alive through skeptical years.",
+            es: "La retropropagación dio a las redes multicapa una receta práctica de aprendizaje y mantuvo vivo el conexionismo durante años de escepticismo."
+          },
+          resources: [
+            { label: "Backpropagation", url: "https://en.wikipedia.org/wiki/Backpropagation" }
+          ],
+          people: ["geoffreyHinton"]
+        },
+        {
+          id: 10,
+          year: "1995",
+          era: "ml-rise",
+          pivotal: false,
+          title: {
+            en: "Support vector machines rise",
+            es: "Despegan las máquinas de soporte vectorial"
+          },
+          figures: {
+            en: "Corinna Cortes, Vladimir Vapnik, statistical learning",
+            es: "Corinna Cortes, Vladimir Vapnik, aprendizaje estadístico"
+          },
+          impact: {
+            en: "Marked the statistical turn in mainstream AI.",
+            es: "Marcó el giro estadístico en la IA dominante."
+          },
+          detail: {
+            en: "SVMs symbolized a broader move away from hand-crafted rules and toward mathematically grounded learning from data.",
+            es: "Las SVM simbolizaron un giro más amplio: pasar de reglas hechas a mano a un aprendizaje a partir de datos con base matemática."
+          },
+          resources: [
+            { label: "SVM", url: "https://en.wikipedia.org/wiki/Support-vector_machine" }
+          ],
+          people: []
+        },
+        {
+          id: 11,
+          year: "1997",
+          era: "ml-rise",
+          pivotal: true,
+          title: {
+            en: "Deep Blue defeats Kasparov",
+            es: "Deep Blue derrota a Kasparov"
+          },
+          figures: {
+            en: "IBM, Garry Kasparov, search plus heuristics",
+            es: "IBM, Garry Kasparov, búsqueda más heurísticas"
+          },
+          impact: {
+            en: "Made machine superhuman performance culturally undeniable.",
+            es: "Volvió culturalmente innegable el rendimiento sobrehumano de las máquinas."
+          },
+          detail: {
+            en: "Deep Blue was narrow AI, not general intelligence, but it changed the public imagination forever.",
+            es: "Deep Blue era IA estrecha, no inteligencia general, pero cambió para siempre la imaginación pública."
+          },
+          resources: [
+            { label: "Match", url: "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov" }
+          ],
+          people: []
+        },
+        {
+          id: 12,
+          year: "2006",
+          era: "ml-rise",
+          pivotal: false,
+          title: {
+            en: "Deep learning revival",
+            es: "Renacimiento del aprendizaje profundo"
+          },
+          figures: {
+            en: "Geoffrey Hinton, layer-wise pretraining, deep belief nets",
+            es: "Geoffrey Hinton, preentrenamiento por capas, redes profundas de creencias"
+          },
+          impact: {
+            en: "Set the precondition for the neural boom of the 2010s.",
+            es: "Preparó el terreno para el boom neuronal de la década de 2010."
+          },
+          detail: {
+            en: "The mid-2000s did not instantly solve AI, but they restored legitimacy and momentum to deep neural methods.",
+            es: "La mitad de los 2000 no resolvió la IA de inmediato, pero devolvió legitimidad y dinamismo a los métodos neuronales profundos."
+          },
+          resources: [
+            { label: "Deep Learning", url: "https://en.wikipedia.org/wiki/Deep_learning" }
+          ],
+          people: ["geoffreyHinton", "yoshuaBengio", "yannLeCun"]
+        },
+        {
+          id: 13,
+          year: "2009",
+          era: "ml-rise",
+          pivotal: false,
+          title: {
+            en: "ImageNet scales visual learning",
+            es: "ImageNet escala el aprendizaje visual"
+          },
+          figures: {
+            en: "Fei-Fei Li, large datasets, benchmark culture",
+            es: "Fei-Fei Li, grandes conjuntos de datos, cultura de benchmarks"
+          },
+          impact: {
+            en: "Turned computer vision into a data-and-evaluation race.",
+            es: "Convirtió la visión por computador en una carrera de datos y evaluación."
+          },
+          detail: {
+            en: "ImageNet helped make large labeled datasets and benchmark competitions central to modern AI progress.",
+            es: "ImageNet ayudó a convertir los grandes conjuntos de datos etiquetados y las competencias de benchmark en el centro del progreso moderno de la IA."
+          },
+          resources: [
+            { label: "ImageNet", url: "https://en.wikipedia.org/wiki/ImageNet" }
+          ],
+          people: ["feifeiLi"]
+        },
+        {
+          id: 14,
+          year: "2012",
+          era: "deep-learning",
+          pivotal: true,
+          title: {
+            en: "AlexNet wins ImageNet",
+            es: "AlexNet gana ImageNet"
+          },
+          figures: {
+            en: "Alex Krizhevsky, Ilya Sutskever, Geoffrey Hinton, GPUs",
+            es: "Alex Krizhevsky, Ilya Sutskever, Geoffrey Hinton, GPUs"
+          },
+          impact: {
+            en: "Triggered the deep learning takeover of vision and beyond.",
+            es: "Desencadenó la toma del campo por el aprendizaje profundo en visión y más allá."
+          },
+          detail: {
+            en: "AlexNet was the result that made deep learning impossible to ignore in mainstream machine learning.",
+            es: "AlexNet fue el resultado que hizo imposible ignorar el aprendizaje profundo dentro del aprendizaje automático dominante."
+          },
+          resources: [
+            {
+              label: "Paper",
+              url: "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks"
+            }
+          ],
+          people: ["geoffreyHinton", "ilyaSutskever"]
+        },
+        {
+          id: 15,
+          year: "2014",
+          era: "deep-learning",
+          pivotal: false,
+          title: {
+            en: "GANs arrive",
+            es: "Llegan las GANs"
+          },
+          figures: {
+            en: "Ian Goodfellow, adversarial training",
+            es: "Ian Goodfellow, entrenamiento adversarial"
+          },
+          impact: {
+            en: "Made machine generation a major research frontier.",
+            es: "Convirtieron la generación automática en una frontera importante de investigación."
+          },
+          detail: {
+            en: "GANs changed how researchers thought about generation, creativity, and the realism of machine-produced media.",
+            es: "Las GANs cambiaron la manera en que los investigadores pensaban sobre generación, creatividad y realismo en medios producidos por máquinas."
+          },
+          resources: [
+            { label: "Paper", url: "https://papers.nips.cc/paper/5423-generative-adversarial-nets" }
+          ],
+          people: []
+        },
+        {
+          id: 16,
+          year: "2016",
+          era: "deep-learning",
+          pivotal: true,
+          title: {
+            en: "AlphaGo beats Lee Sedol",
+            es: "AlphaGo derrota a Lee Sedol"
+          },
+          figures: {
+            en: "DeepMind, Demis Hassabis, David Silver, reinforcement learning plus search",
+            es: "DeepMind, Demis Hassabis, David Silver, aprendizaje por refuerzo más búsqueda"
+          },
+          impact: {
+            en: "Turned AI into a global spectacle for strategic reasoning.",
+            es: "Convirtió a la IA en un espectáculo global de razonamiento estratégico."
+          },
+          detail: {
+            en: "AlphaGo fused search, self-play, and deep learning into one of the most iconic public breakthroughs in AI history.",
+            es: "AlphaGo fusionó búsqueda, autojuego y aprendizaje profundo en uno de los avances públicos más icónicos de la historia de la IA."
+          },
+          resources: [
+            { label: "DeepMind", url: "https://deepmind.google/research/alphago/" },
+            { label: "Documentary", url: "https://www.youtube.com/watch?v=WXuK6gekU1Y" }
+          ],
+          people: ["demisHassabis"]
+        },
+        {
+          id: 17,
+          year: "2017",
+          era: "deep-learning",
+          pivotal: true,
+          title: {
+            en: "Transformers change NLP",
+            es: "Los transformers cambian el PLN"
+          },
+          figures: {
+            en: "Vaswani et al., self-attention, scalable sequence modeling",
+            es: "Vaswani y otros, autoatención, modelado secuencial escalable"
+          },
+          impact: {
+            en: "Created the architecture behind modern large language models.",
+            es: "Crearon la arquitectura detrás de los grandes modelos de lenguaje modernos."
+          },
+          detail: {
+            en: "Transformers made it practical to scale language models far beyond what previous recurrent systems could handle efficiently.",
+            es: "Los transformers hicieron práctico escalar modelos de lenguaje mucho más allá de lo que los sistemas recurrentes podían manejar con eficiencia."
+          },
+          resources: [
+            { label: "Paper", url: "https://arxiv.org/abs/1706.03762" }
+          ],
+          people: []
+        },
+        {
+          id: 18,
+          year: "2018",
+          era: "deep-learning",
+          pivotal: false,
+          title: {
+            en: "BERT normalizes pretraining",
+            es: "BERT normaliza el preentrenamiento"
+          },
+          figures: {
+            en: "Jacob Devlin and team, bidirectional transformers",
+            es: "Jacob Devlin y equipo, transformers bidireccionales"
+          },
+          impact: {
+            en: "Made pretrained language models the default strategy for NLP.",
+            es: "Hizo de los modelos preentrenados la estrategia por defecto en PLN."
+          },
+          detail: {
+            en: "BERT helped move the field away from narrow task-specific models and toward general-purpose pretrained foundations.",
+            es: "BERT ayudó a mover el campo desde modelos específicos para tareas estrechas hacia bases preentrenadas de propósito general."
+          },
+          resources: [
+            { label: "Paper", url: "https://arxiv.org/abs/1810.04805" }
+          ],
+          people: []
+        },
+        {
+          id: 19,
+          year: "2020",
+          era: "generative",
+          pivotal: false,
+          title: {
+            en: "GPT-3 scales language models into a new interface",
+            es: "GPT-3 escala los modelos de lenguaje hacia una nueva interfaz"
+          },
+          figures: {
+            en: "OpenAI, scale laws, few-shot prompting",
+            es: "OpenAI, leyes de escala, prompting few-shot"
+          },
+          impact: {
+            en: "Made prompting feel like a new layer of software abstraction.",
+            es: "Hizo que el prompting pareciera una nueva capa de abstracción de software."
+          },
+          detail: {
+            en: "GPT-3 suggested that a single sufficiently large model could flex into many tasks with surprisingly little task-specific tuning.",
+            es: "GPT-3 sugirió que un solo modelo lo bastante grande podía adaptarse a muchas tareas con muy poco ajuste específico."
+          },
+          resources: [
+            { label: "Paper", url: "https://arxiv.org/abs/2005.14165" }
+          ],
+          people: ["samAltman"]
+        },
+        {
+          id: 20,
+          year: "2021",
+          era: "generative",
+          pivotal: false,
+          title: {
+            en: "AlphaFold transforms AI-for-science",
+            es: "AlphaFold transforma la IA para la ciencia"
+          },
+          figures: {
+            en: "Demis Hassabis, John Jumper, DeepMind, protein folding",
+            es: "Demis Hassabis, John Jumper, DeepMind, plegamiento de proteínas"
+          },
+          impact: {
+            en: "Showed AI could drive scientific discovery, not just software features.",
+            es: "Mostró que la IA podía impulsar descubrimiento científico, no solo funciones de software."
+          },
+          detail: {
+            en: "AlphaFold changed how people talk about AI by moving the conversation from benchmarks to molecular science and practical discovery.",
+            es: "AlphaFold cambió la forma de hablar sobre IA al mover la conversación desde benchmarks hacia ciencia molecular y descubrimiento práctico."
+          },
+          resources: [
+            { label: "AlphaFold", url: "https://deepmind.google/science/alphafold/" }
+          ],
+          people: ["demisHassabis"]
+        },
+        {
+          id: 21,
+          year: "2022",
+          era: "generative",
+          pivotal: true,
+          title: {
+            en: "ChatGPT launches",
+            es: "Se lanza ChatGPT"
+          },
+          figures: {
+            en: "Sam Altman, Ilya Sutskever, RLHF, conversational product design",
+            es: "Sam Altman, Ilya Sutskever, RLHF, diseño conversacional de producto"
+          },
+          impact: {
+            en: "Moved generative AI into daily public use at massive scale.",
+            es: "Llevó la IA generativa al uso público diario a escala masiva."
+          },
+          detail: {
+            en: "ChatGPT was not just a model launch. It was the product moment that made large language models obvious to ordinary users and executives alike.",
+            es: "ChatGPT no fue solo un lanzamiento de modelo. Fue el momento de producto que volvió evidentes los grandes modelos de lenguaje para usuarios comunes y ejecutivos."
+          },
+          resources: [
+            { label: "OpenAI", url: "https://openai.com/index/chatgpt" }
+          ],
+          people: ["samAltman", "ilyaSutskever"]
+        },
+        {
+          id: 22,
+          year: "2023",
+          era: "generative",
+          pivotal: false,
+          title: {
+            en: "GPT-4 and Llama 2 reshape the frontier race",
+            es: "GPT-4 y Llama 2 reconfiguran la carrera de frontera"
+          },
+          figures: {
+            en: "Sam Altman, Mira Murati, Ilya Sutskever, Mark Zuckerberg, open vs. closed ecosystems",
+            es: "Sam Altman, Mira Murati, Ilya Sutskever, Mark Zuckerberg, ecosistemas abiertos y cerrados"
+          },
+          impact: {
+            en: "Split the market between closed frontier platforms and open-weight momentum.",
+            es: "Dividió el mercado entre plataformas cerradas de frontera y el impulso abierto."
+          },
+          detail: {
+            en: "GPT-4 expanded multimodal frontier capability, while Llama 2 accelerated the open-weight ecosystem for developers, startups, and research labs.",
+            es: "GPT-4 amplió la capacidad multimodal de frontera, mientras que Llama 2 aceleró el ecosistema abierto para desarrolladores, startups y laboratorios de investigación."
+          },
+          resources: [
+            { label: "GPT-4", url: "https://openai.com/index/gpt-4-research/" },
+            { label: "Llama 2", url: "https://about.fb.com/news/2023/07/llama-2/" }
+          ],
+          people: ["samAltman", "markZuckerberg", "ilyaSutskever"]
+        },
+        {
+          id: 23,
+          year: "2024",
+          era: "generative",
+          pivotal: true,
+          title: {
+            en: "Multimodal AI and regulation converge",
+            es: "Convergen la IA multimodal y la regulación"
+          },
+          figures: {
+            en: "GPT-4o, Gemini era, Demis Hassabis, EU AI Act",
+            es: "GPT-4o, era Gemini, Demis Hassabis, Ley de IA de la UE"
+          },
+          impact: {
+            en: "Capability growth and governance become inseparable.",
+            es: "El crecimiento de capacidades y la gobernanza se vuelven inseparables."
+          },
+          detail: {
+            en: "The story broadens from bigger LLMs to live voice, vision, and tool use, even as policymakers begin to harden rules around deployment.",
+            es: "La historia se amplía desde LLMs más grandes hacia voz, visión y uso de herramientas en tiempo real, mientras los reguladores endurecen las reglas de despliegue."
+          },
+          resources: [
+            { label: "GPT-4o", url: "https://openai.com/index/hello-gpt-4o/" },
+            { label: "EU AI Act", url: "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en" }
+          ],
+          people: ["samAltman", "demisHassabis"]
+        },
+        {
+          id: 24,
+          year: "2025",
+          era: "frontier",
+          pivotal: true,
+          title: {
+            en: "Reasoning-model surge and open-weight pressure",
+            es: "Oleada de modelos de razonamiento y presión abierta"
+          },
+          figures: {
+            en: "Dario Amodei, Sam Altman, Demis Hassabis, Elon Musk, Mark Zuckerberg; Claude 3.7, DeepSeek-R1, Grok 3, o3/o4-mini, Llama 4",
+            es: "Dario Amodei, Sam Altman, Demis Hassabis, Elon Musk, Mark Zuckerberg; Claude 3.7, DeepSeek-R1, Grok 3, o3/o4-mini, Llama 4"
+          },
+          impact: {
+            en: "Shifted the race from fluent text generation toward reasoning, tool use, and lower-cost frontier competition.",
+            es: "Desplazó la carrera desde la generación fluida de texto hacia el razonamiento, el uso de herramientas y la competencia de frontera a menor costo."
+          },
+          detail: {
+            en: "This is the year when the frontier conversation turns from 'How eloquent is the model?' toward 'How well can it reason, use tools, and compete on efficiency?'",
+            es: "Este es el año en que la conversación de frontera pasa de '¿qué tan elocuente es el modelo?' a '¿qué tan bien puede razonar, usar herramientas y competir en eficiencia?'"
+          },
+          resources: [
+            { label: "DeepSeek-R1", url: "https://arxiv.org/abs/2501.12948" },
+            { label: "Claude 3.7", url: "https://www.anthropic.com/news/claude-3-7-sonnet" },
+            { label: "Grok 3", url: "https://x.ai/news/grok-3" },
+            { label: "o3/o4-mini", url: "https://openai.com/index/introducing-o3-and-o4-mini/" },
+            {
+              label: "Llama 4",
+              url: "https://about.fb.com/ltam/news/2025/04/la-coleccion-de-modelos-llama-4-el-inicio-de-una-nueva-era-de-innovacion-multimodal-nativa-para-inteligencia-artificial/"
+            }
+          ],
+          people: ["darioAmodei", "samAltman", "demisHassabis", "elonMusk", "markZuckerberg"]
+        },
+        {
+          id: 25,
+          year: "2026",
+          era: "frontier",
+          pivotal: true,
+          title: {
+            en: "Agents, long context, and governance pressure define the frontier",
+            es: "Agentes, contexto largo y presión regulatoria definen la frontera"
+          },
+          figures: {
+            en: "Dario Amodei, Sam Altman, Demis Hassabis, Aravind Srinivas; Gemini 3, Claude 4.6, Perplexity Computer, EU AI Act runway",
+            es: "Dario Amodei, Sam Altman, Demis Hassabis, Aravind Srinivas; Gemini 3, Claude 4.6, Perplexity Computer, calendario de la Ley de IA de la UE"
+          },
+          impact: {
+            en: "Frames the frontier around autonomous workflows, not just better chat.",
+            es: "Enmarca la frontera alrededor de flujos de trabajo autónomos, no solo mejor chat."
+          },
+          detail: {
+            en: "By 2026, the field's most visible shift is toward systems that browse, code, plan, and persist across longer workflows, while regulation starts to matter operationally.",
+            es: "Para 2026, el cambio más visible del campo es hacia sistemas que navegan, programan, planifican y persisten en flujos de trabajo más largos, mientras la regulación empieza a importar de forma operativa."
+          },
+          resources: [
+            { label: "Gemini 3", url: "https://blog.google/products-and-platforms/products/gemini/gemini-3/" },
+            { label: "Claude Opus 4.6", url: "https://www.anthropic.com/news/claude-opus-4-6" },
+            { label: "Claude Sonnet 4.6", url: "https://www.anthropic.com/news/claude-sonnet-4-6" },
+            { label: "Perplexity Computer", url: "https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise" },
+            { label: "AI Act Timeline", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" }
+          ],
+          people: ["darioAmodei", "samAltman", "demisHassabis", "aravindSrinivas"]
+        }
+      ];
+
+      const previewCards = [
+        {
+          id: "birth",
+          label: {
+            en: "🚀 1950s: Birth",
+            es: "🚀 Años 50: Nacimiento"
+          },
+          title: {
+            en: "The field gets its name and its audacity",
+            es: "El campo obtiene su nombre y su audacia"
+          },
+          text: {
+            en: "This era frames AI as a serious research project. Dartmouth, perceptrons, ELIZA, and Shakey create the first wave of optimism and the first encounter with complexity.",
+            es: "Esta era enmarca la IA como un proyecto serio de investigación. Dartmouth, los perceptrones, ELIZA y Shakey crean la primera ola de optimismo y el primer choque con la complejidad."
+          },
+          chips: {
+            en: ["Dartmouth", "Perceptron", "ELIZA"],
+            es: ["Dartmouth", "Perceptrón", "ELIZA"]
+          },
+          era: "birth",
+          milestoneId: 3
+        },
+        {
+          id: "winters",
+          label: {
+            en: "🔬 1980s: AI Winters",
+            es: "🔬 Años 80: Inviernos de la IA"
+          },
+          title: {
+            en: "Hype breaks, then narrows into business value",
+            es: "La euforia se rompe y luego se estrecha hacia valor empresarial"
+          },
+          text: {
+            en: "Funding collapses, expert systems rebound, and backprop quietly prepares the ground for the neural comeback.",
+            es: "La financiación se desploma, los sistemas expertos repuntan y la retropropagación prepara en silencio el terreno para el regreso neuronal."
+          },
+          chips: {
+            en: ["AI Winter", "XCON", "Backprop"],
+            es: ["Invierno de la IA", "XCON", "Retropropagación"]
+          },
+          era: "winters",
+          milestoneId: 9
+        },
+        {
+          id: "deep-learning",
+          label: {
+            en: "🤖 2010s: Deep Learning Boom",
+            es: "🤖 2010s: Boom del aprendizaje profundo"
+          },
+          title: {
+            en: "AlexNet, AlphaGo, and transformers change the center of gravity",
+            es: "AlexNet, AlphaGo y los transformers cambian el centro de gravedad"
+          },
+          text: {
+            en: "Vision, games, generation, and language all bend toward representation learning plus scale. This is the decade that sets up modern LLMs.",
+            es: "Visión, juegos, generación y lenguaje convergen hacia aprendizaje de representaciones más escala. Esta es la década que prepara el terreno para los LLM modernos."
+          },
+          chips: {
+            en: ["AlexNet", "GANs", "AlphaGo", "Transformers"],
+            es: ["AlexNet", "GANs", "AlphaGo", "Transformers"]
+          },
+          era: "deep-learning",
+          milestoneId: 16
+        },
+        {
+          id: "frontier",
+          label: {
+            en: "⚡ 2025-26: Frontier Models & Regulation",
+            es: "⚡ 2025-26: Modelos frontera y regulación"
+          },
+          title: {
+            en: "The frontier shifts from chat to reasoning, agency, and governance",
+            es: "La frontera cambia de chat a razonamiento, agencia y gobernanza"
+          },
+          text: {
+            en: "Claude, OpenAI's reasoning line, Grok, DeepSeek, Gemini, Llama, and Perplexity all push toward longer workflows, tool use, and strategic competition over cost and openness.",
+            es: "Claude, la línea de razonamiento de OpenAI, Grok, DeepSeek, Gemini, Llama y Perplexity empujan hacia flujos más largos, uso de herramientas y competencia estratégica por costo y apertura."
+          },
+          chips: {
+            en: ["Sam Altman", "Dario Amodei", "Demis Hassabis", "Open vs. closed"],
+            es: ["Sam Altman", "Dario Amodei", "Demis Hassabis", "Abierto vs. cerrado"]
+          },
+          era: "frontier",
+          milestoneId: 25
+        }
+      ];
+
+      const eraBreakdowns = {
+        foundations: {
+          title: {
+            en: "🏛️ Pre-1950s: Philosophical Foundations",
+            es: "🏛️ Antes de 1950: Fundamentos filosóficos"
+          },
+          summary: {
+            en: "Before AI had a name, thinkers were already asking whether reasoning could be mechanized. Logic, neuroscience sketches, cybernetics, and wartime computing created the first vocabulary for intelligent machines.",
+            es: "Antes de que la IA tuviera nombre, ya se preguntaba si el razonamiento podía mecanizarse. La lógica, los esquemas neuronales, la cibernética y la computación de guerra crearon el primer vocabulario para máquinas inteligentes."
+          },
+          deepDive: {
+            en: "AI begins with a conceptual pivot: intelligence stops being a mystical property and becomes something researchers think can be specified, tested, and engineered.",
+            es: "La IA comienza con un giro conceptual: la inteligencia deja de ser una propiedad mística y pasa a ser algo que los investigadores creen que puede especificarse, probarse e ingenierizarse."
+          },
+          events: [
+            {
+              year: "1943",
+              title: {
+                en: "Artificial neurons enter the picture",
+                es: "Las neuronas artificiales entran en escena"
+              },
+              text: {
+                en: "McCulloch and Pitts show that a neuron-like unit can be described mathematically, planting a seed for connectionism.",
+                es: "McCulloch y Pitts muestran que una unidad similar a una neurona puede describirse matemáticamente, sembrando una base para el conexionismo."
+              },
+              links: [{ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Artificial_neuron" }]
+            },
+            {
+              year: "1948",
+              title: {
+                en: "Cybernetics links control, feedback, and intelligence",
+                es: "La cibernética une control, retroalimentación e inteligencia"
+              },
+              text: {
+                en: "Norbert Wiener reframes intelligent behavior around feedback loops and adaptive control.",
+                es: "Norbert Wiener replantea el comportamiento inteligente alrededor de bucles de retroalimentación y control adaptativo."
+              },
+              links: [
+                {
+                  label: "Cybernetics",
+                  url: "https://en.wikipedia.org/wiki/Cybernetics:_Or_Control_and_Communication_in_the_Animal_and_the_Machine"
+                }
+              ]
+            },
+            {
+              year: "1950",
+              title: {
+                en: "Turing turns philosophy into a test",
+                es: "Turing convierte la filosofía en una prueba"
+              },
+              text: {
+                en: "The imitation game reframes intelligence as something observable in conversation and behavior.",
+                es: "El juego de imitación replantea la inteligencia como algo observable en la conversación y el comportamiento."
+              },
+              links: [{ label: "Paper", url: "https://academic.oup.com/mind/article/LIX/236/433/986238" }]
+            }
+          ]
+        },
+        birth: {
+          title: {
+            en: "🧠 1950s-1960s: Birth of AI",
+            es: "🧠 1950s-1960s: Nacimiento de la IA"
+          },
+          summary: {
+            en: "This is AI's mythic launch period: new labs, bold ambitions, first learning machines, early chatbots, and the first hard lesson that toy worlds are not the real world.",
+            es: "Este es el periodo mítico de lanzamiento de la IA: nuevos laboratorios, ambiciones audaces, primeras máquinas que aprenden, primeros chatbots y la primera gran lección de que los mundos de laboratorio no son el mundo real."
+          },
+          deepDive: {
+            en: "AI ignites because researchers believe intelligence might yield to elegant abstractions. The same decade also shows how quickly those abstractions break under real complexity.",
+            es: "La IA se enciende porque los investigadores creen que la inteligencia puede ceder ante abstracciones elegantes. La misma década muestra también lo rápido que esas abstracciones se rompen ante la complejidad real."
+          },
+          events: [
+            {
+              year: "1956",
+              title: {
+                en: "Dartmouth gives the field its name",
+                es: "Dartmouth da nombre al campo"
+              },
+              text: {
+                en: "Artificial intelligence becomes a self-conscious research program.",
+                es: "La inteligencia artificial se convierte en un programa de investigación autoconsciente."
+              },
+              links: [
+                { label: "Workshop", url: "https://en.wikipedia.org/wiki/Dartmouth_workshop" },
+                {
+                  label: "Proposal PDF",
+                  url: "https://commons.wikimedia.org/wiki/File:A_Proposal_for_the_Dartmouth_Summer_Research_Project_on_Artificial_Intelligence,_by_John_McCarthy_et_al,_1955.pdf"
+                }
+              ]
+            },
+            {
+              year: "1958",
+              title: {
+                en: "Perceptrons launch learning optimism",
+                es: "Los perceptrones lanzan el optimismo del aprendizaje"
+              },
+              text: {
+                en: "Rosenblatt makes machine learning feel concrete to the public imagination.",
+                es: "Rosenblatt hace que el aprendizaje automático parezca algo concreto para la imaginación pública."
+              },
+              links: [{ label: "Perceptron", url: "https://en.wikipedia.org/wiki/Perceptron" }]
+            },
+            {
+              year: "1966",
+              title: {
+                en: "ELIZA reveals the social power of text",
+                es: "ELIZA revela el poder social del texto"
+              },
+              text: {
+                en: "Even a simple chatbot can trigger strong projections of understanding.",
+                es: "Incluso un chatbot simple puede provocar fuertes proyecciones de comprensión."
+              },
+              links: [{ label: "ELIZA", url: "https://en.wikipedia.org/wiki/ELIZA" }]
+            },
+            {
+              year: "1969",
+              title: {
+                en: "Shakey and perceptron critiques add realism",
+                es: "Shakey y las críticas al perceptrón añaden realismo"
+              },
+              text: {
+                en: "The field learns how far it still is from robust real-world intelligence.",
+                es: "El campo aprende lo lejos que todavía está de una inteligencia robusta en el mundo real."
+              },
+              links: [{ label: "Shakey", url: "https://en.wikipedia.org/wiki/Shakey_the_robot" }]
+            }
+          ]
+        },
+        winters: {
+          title: {
+            en: "❄️ 1970s-1980s: First AI Winters & Expert Systems",
+            es: "❄️ 1970s-1980s: Primeros inviernos y sistemas expertos"
+          },
+          summary: {
+            en: "Hype collides with reality. Funding freezes, narrow commercial systems revive the field, and then brittle tools and hardware bubbles trigger another reset.",
+            es: "La euforia choca con la realidad. La financiación se congela, sistemas comerciales estrechos reaniman el campo y luego herramientas frágiles y burbujas de hardware provocan otro reinicio."
+          },
+          deepDive: {
+            en: "AI winters were not proof that intelligence was impossible. They were proof that ambition without scale, data, and robust evaluation is a fragile plan.",
+            es: "Los inviernos de la IA no demostraron que la inteligencia fuera imposible. Demostraron que la ambición sin escala, datos y evaluación robusta es un plan frágil."
+          },
+          events: [
+            {
+              year: "1974",
+              title: {
+                en: "The first AI winter begins",
+                es: "Comienza el primer invierno de la IA"
+              },
+              text: {
+                en: "Funding cools as early promises outrun what systems can actually do.",
+                es: "La financiación se enfría cuando las primeras promesas superan lo que los sistemas realmente pueden hacer."
+              },
+              links: [{ label: "AI Winter", url: "https://en.wikipedia.org/wiki/AI_winter" }]
+            },
+            {
+              year: "1980",
+              title: {
+                en: "Expert systems make money",
+                es: "Los sistemas expertos generan dinero"
+              },
+              text: {
+                en: "Rule-based AI becomes commercially useful in narrow, high-structure environments.",
+                es: "La IA basada en reglas se vuelve comercialmente útil en entornos estrechos y muy estructurados."
+              },
+              links: [
+                { label: "XCON", url: "https://en.wikipedia.org/wiki/XCON" },
+                { label: "Expert Systems", url: "https://en.wikipedia.org/wiki/Expert_system" }
+              ]
+            },
+            {
+              year: "1986",
+              title: {
+                en: "Backprop quietly reopens the neural path",
+                es: "La retropropagación reabre silenciosamente la vía neuronal"
+              },
+              text: {
+                en: "Deep learning's future starts to become technically plausible again.",
+                es: "El futuro del aprendizaje profundo vuelve a parecer técnicamente plausible."
+              },
+              links: [{ label: "Backpropagation", url: "https://en.wikipedia.org/wiki/Backpropagation" }]
+            },
+            {
+              year: "1987-93",
+              title: {
+                en: "The second winter hits hardware and hype",
+                es: "El segundo invierno golpea al hardware y la euforia"
+              },
+              text: {
+                en: "LISP machine collapse and brittle expert systems trigger another reset.",
+                es: "El colapso de las máquinas LISP y los sistemas expertos frágiles provocan otro reinicio."
+              },
+              links: [{ label: "LISP Machines", url: "https://en.wikipedia.org/wiki/Lisp_machine" }]
+            }
+          ]
+        },
+        mlRise: {
+          title: {
+            en: "📈 1990s-2000s: Machine Learning Rise",
+            es: "📈 1990s-2000s: Ascenso del aprendizaje automático"
+          },
+          summary: {
+            en: "The field shifts away from rule encoding and toward statistics, optimization, benchmark performance, and learning from data at scale.",
+            es: "El campo se aleja de codificar reglas y se orienta hacia estadística, optimización, benchmarks y aprendizaje a partir de datos a escala."
+          },
+          deepDive: {
+            en: "This era changes AI's center of gravity from knowledge engineering to empirical generalization. Benchmarks, datasets, and optimization become the language of progress.",
+            es: "Esta era cambia el centro de gravedad de la IA desde la ingeniería del conocimiento hacia la generalización empírica. Los benchmarks, los datos y la optimización se convierten en el lenguaje del progreso."
+          },
+          events: [
+            {
+              year: "1995",
+              title: {
+                en: "SVMs and statistical learning mature",
+                es: "Maduran las SVM y el aprendizaje estadístico"
+              },
+              text: {
+                en: "Mathematically grounded methods displace more hand-built symbolic systems in many tasks.",
+                es: "Métodos con base matemática desplazan a sistemas simbólicos más artesanales en muchas tareas."
+              },
+              links: [{ label: "SVM", url: "https://en.wikipedia.org/wiki/Support-vector_machine" }]
+            },
+            {
+              year: "1997",
+              title: {
+                en: "Deep Blue beats Kasparov",
+                es: "Deep Blue derrota a Kasparov"
+              },
+              text: {
+                en: "A narrow AI victory becomes a major cultural milestone.",
+                es: "Una victoria de IA estrecha se convierte en un gran hito cultural."
+              },
+              links: [{ label: "Match", url: "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov" }]
+            },
+            {
+              year: "2006",
+              title: {
+                en: "Deep learning regains momentum",
+                es: "El aprendizaje profundo recupera impulso"
+              },
+              text: {
+                en: "Neural methods stop looking like a dead end.",
+                es: "Los métodos neuronales dejan de parecer una vía muerta."
+              },
+              links: [{ label: "Deep Learning", url: "https://en.wikipedia.org/wiki/Deep_learning" }]
+            },
+            {
+              year: "2009",
+              title: {
+                en: "ImageNet industrializes evaluation",
+                es: "ImageNet industrializa la evaluación"
+              },
+              text: {
+                en: "Large datasets and benchmarks become central engines of AI competition.",
+                es: "Los grandes conjuntos de datos y benchmarks se convierten en motores centrales de la competencia en IA."
+              },
+              links: [{ label: "ImageNet", url: "https://en.wikipedia.org/wiki/ImageNet" }]
+            }
+          ]
+        },
+        deepLearning: {
+          title: {
+            en: "🔥 2010s: Deep Learning Explosion",
+            es: "🔥 2010s: Explosión del aprendizaje profundo"
+          },
+          summary: {
+            en: "Deep learning becomes the dominant engine of progress. Vision cracks first, then generation, games, and language all pivot toward representation learning at scale.",
+            es: "El aprendizaje profundo se vuelve el motor dominante del progreso. Primero se rompe la barrera en visión, y luego generación, juegos y lenguaje giran hacia el aprendizaje de representaciones a escala."
+          },
+          deepDive: {
+            en: "The 2010s prove that enough compute plus good representations can collapse entire subfields into a single learning paradigm.",
+            es: "La década de 2010 demuestra que suficiente cómputo y buenas representaciones pueden colapsar subcampos enteros en un solo paradigma de aprendizaje."
+          },
+          events: [
+            {
+              year: "2012",
+              title: {
+                en: "AlexNet shocks computer vision",
+                es: "AlexNet sacude la visión por computador"
+              },
+              text: {
+                en: "GPUs and deep convnets reset the field's default assumptions.",
+                es: "Las GPU y las redes convolucionales profundas reinician los supuestos por defecto del campo."
+              },
+              links: [
+                {
+                  label: "AlexNet",
+                  url: "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks"
+                }
+              ]
+            },
+            {
+              year: "2014",
+              title: {
+                en: "GANs reinvent generation",
+                es: "Las GANs reinventan la generación"
+              },
+              text: {
+                en: "Synthetic media starts to feel vivid, competitive, and creative.",
+                es: "Los medios sintéticos empiezan a sentirse vívidos, competitivos y creativos."
+              },
+              links: [{ label: "Paper", url: "https://papers.nips.cc/paper/5423-generative-adversarial-nets" }]
+            },
+            {
+              year: "2016",
+              title: {
+                en: "AlphaGo becomes a global spectacle",
+                es: "AlphaGo se convierte en un espectáculo global"
+              },
+              text: {
+                en: "AI's strategic reasoning becomes legible to the world.",
+                es: "El razonamiento estratégico de la IA se vuelve visible para el mundo."
+              },
+              links: [
+                { label: "DeepMind", url: "https://deepmind.google/research/alphago/" },
+                { label: "Documentary", url: "https://www.youtube.com/watch?v=WXuK6gekU1Y" }
+              ]
+            },
+            {
+              year: "2017-18",
+              title: {
+                en: "Transformers and BERT redefine NLP",
+                es: "Transformers y BERT redefinen el PLN"
+              },
+              text: {
+                en: "Attention and pretraining become the new language stack.",
+                es: "La atención y el preentrenamiento se convierten en la nueva base del lenguaje."
+              },
+              links: [
+                { label: "Transformers", url: "https://arxiv.org/abs/1706.03762" },
+                { label: "BERT", url: "https://arxiv.org/abs/1810.04805" }
+              ]
+            }
+          ]
+        },
+        generative: {
+          title: {
+            en: "🌐 2020s: Scaling & Generative AI",
+            es: "🌐 2020s: Escalado e IA generativa"
+          },
+          summary: {
+            en: "The early 2020s take AI from benchmark dominance to public infrastructure. Models become broader, interfaces become simpler, and entire product categories get reorganized.",
+            es: "Los primeros años de la década de 2020 llevan la IA desde el dominio en benchmarks hasta la infraestructura pública. Los modelos se vuelven más amplios, las interfaces más simples y categorías enteras de producto se reorganizan."
+          },
+          deepDive: {
+            en: "This is the phase where AI stops being a specialist conversation and becomes consumer software, enterprise platform strategy, and geopolitical policy all at once.",
+            es: "Esta es la fase en la que la IA deja de ser una conversación de especialistas y se convierte a la vez en software de consumo, estrategia de plataforma empresarial y política geopolítica."
+          },
+          events: [
+            {
+              year: "2020",
+              title: {
+                en: "GPT-3 makes prompting feel like programming",
+                es: "GPT-3 hace que el prompting se sienta como programar"
+              },
+              text: {
+                en: "A single large model starts to flex across many tasks with the right prompt.",
+                es: "Un solo modelo grande comienza a adaptarse a muchas tareas con el prompt adecuado."
+              },
+              links: [{ label: "Paper", url: "https://arxiv.org/abs/2005.14165" }]
+            },
+            {
+              year: "2021",
+              title: {
+                en: "AlphaFold turns AI into a scientific instrument",
+                es: "AlphaFold convierte la IA en un instrumento científico"
+              },
+              text: {
+                en: "AI starts to look like a discovery engine, not just a product layer.",
+                es: "La IA empieza a parecer un motor de descubrimiento, no solo una capa de producto."
+              },
+              links: [{ label: "AlphaFold", url: "https://deepmind.google/science/alphafold/" }]
+            },
+            {
+              year: "2022",
+              title: {
+                en: "ChatGPT triggers mass adoption",
+                es: "ChatGPT desencadena la adopción masiva"
+              },
+              text: {
+                en: "A powerful model meets a simple interface and the world notices.",
+                es: "Un modelo poderoso se encuentra con una interfaz simple y el mundo lo nota."
+              },
+              links: [{ label: "OpenAI", url: "https://openai.com/index/chatgpt" }]
+            },
+            {
+              year: "2023-24",
+              title: {
+                en: "GPT-4, Llama, GPT-4o, and regulation reshape the terrain",
+                es: "GPT-4, Llama, GPT-4o y la regulación reconfiguran el terreno"
+              },
+              text: {
+                en: "Closed and open ecosystems race in parallel while policymakers move from principles to rules.",
+                es: "Los ecosistemas cerrados y abiertos compiten en paralelo mientras los reguladores pasan de principios a reglas."
+              },
+              links: [
+                { label: "GPT-4", url: "https://openai.com/index/gpt-4-research/" },
+                { label: "GPT-4o", url: "https://openai.com/index/hello-gpt-4o/" },
+                { label: "EU AI Act", url: "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en" }
+              ]
+            }
+          ]
+        },
+        frontier: {
+          title: {
+            en: "⚡ 2025-2026: Frontier Era",
+            es: "⚡ 2025-2026: Era de frontera"
+          },
+          summary: {
+            en: "The frontier moves from polished chatting to reasoning, tool use, long workflows, computer control, and sharper competition over openness, cost, and governance.",
+            es: "La frontera se mueve del chat pulido hacia el razonamiento, el uso de herramientas, flujos largos, control del computador y una competencia más dura por apertura, costo y gobernanza."
+          },
+          deepDive: {
+            en: "The central question is no longer only 'How fluent is the model?' but 'How much autonomy, persistence, reliability, and accountability can the ecosystem support?'",
+            es: "La pregunta central ya no es solo '¿Qué tan fluido es el modelo?', sino '¿Cuánta autonomía, persistencia, fiabilidad y responsabilidad puede soportar el ecosistema?'"
+          },
+          events: [
+            {
+              year: "2025",
+              title: {
+                en: "Reasoning models go mainstream",
+                es: "Los modelos de razonamiento se vuelven centrales"
+              },
+              text: {
+                en: "Claude 3.7, OpenAI's o-series, Grok 3, and DeepSeek-R1 push reasoning and tool use to center stage.",
+                es: "Claude 3.7, la serie o de OpenAI, Grok 3 y DeepSeek-R1 llevan el razonamiento y el uso de herramientas al centro de la escena."
+              },
+              links: [
+                { label: "Claude 3.7", url: "https://www.anthropic.com/news/claude-3-7-sonnet" },
+                { label: "DeepSeek-R1", url: "https://arxiv.org/abs/2501.12948" },
+                { label: "Grok 3", url: "https://x.ai/news/grok-3" }
+              ]
+            },
+            {
+              year: "2025",
+              title: {
+                en: "Open-weight pressure intensifies",
+                es: "La presión open-weight se intensifica"
+              },
+              text: {
+                en: "DeepSeek and Meta's Llama line challenge the idea that only the richest labs can matter at the frontier.",
+                es: "DeepSeek y la línea Llama de Meta cuestionan la idea de que solo los laboratorios más ricos pueden importar en la frontera."
+              },
+              links: [
+                {
+                  label: "Llama 4",
+                  url: "https://about.fb.com/ltam/news/2025/04/la-coleccion-de-modelos-llama-4-el-inicio-de-una-nueva-era-de-innovacion-multimodal-nativa-para-inteligencia-artificial/"
+                }
+              ]
+            },
+            {
+              year: "2026",
+              title: {
+                en: "Agents, long context, and computer-use workflows expand",
+                es: "Se expanden los agentes, el contexto largo y los flujos con uso del computador"
+              },
+              text: {
+                en: "Gemini 3, Claude 4.6, and Perplexity Computer point toward AI systems that do more than answer.",
+                es: "Gemini 3, Claude 4.6 y Perplexity Computer apuntan a sistemas de IA que hacen más que responder."
+              },
+              links: [
+                { label: "Gemini 3", url: "https://blog.google/products-and-platforms/products/gemini/gemini-3/" },
+                { label: "Claude Opus 4.6", url: "https://www.anthropic.com/news/claude-opus-4-6" },
+                { label: "Perplexity Computer", url: "https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise" }
+              ]
+            },
+            {
+              year: "2026",
+              title: {
+                en: "Governance becomes operational",
+                es: "La gobernanza se vuelve operativa"
+              },
+              text: {
+                en: "The EU AI Act timeline makes compliance part of how advanced systems are shipped and managed.",
+                es: "El calendario de la Ley de IA de la UE convierte el cumplimiento en parte de cómo se lanzan y gestionan los sistemas avanzados."
+              },
+              links: [
+                { label: "AI Act Timeline", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" }
+              ]
+            }
+          ]
+        }
+      };
+
+      const copy = {
+        en: {
+          heroEyebrow: "AI History",
+          heroTitle: "History of Artificial Intelligence",
+          heroIntro1:
+            "Artificial intelligence began as a philosophical dare and became one of the defining technologies of modern civilization. What started with logic, cybernetics, and thought experiments now powers multimodal assistants, scientific discovery, code generation, search, robotics, and a global debate over safety, labor, copyright, and AGI.",
+          heroIntro2:
+            "The story is not linear. AI ignites, stalls, retools, and surges again through new mixtures of data, compute, algorithms, and capital. Use the era buttons below to jump into turning points and load the right-hand spotlight.",
+          metrics: [
+            {
+              label: "Timeline Span",
+              value: "80+ Years",
+              sub: "From the first mathematical neurons to agents, multimodal systems, and AI governance."
+            },
+            {
+              label: "Paradigm Shifts",
+              value: "3 Major Waves",
+              sub: "Symbolic AI, statistical/deep learning, and transformers evolving into agents."
+            },
+            {
+              label: "Public Inflection",
+              value: "2022",
+              sub: "ChatGPT turned frontier AI into a mainstream interface for the world."
+            },
+            {
+              label: "Frontier Focus",
+              value: "Reason + Act",
+              sub: "Today's frontier mixes reasoning, tools, open-weight pressure, and regulation."
+            }
+          ],
+          nav: [
+            { href: "#timeline", label: "📍 Timeline" },
+            { href: "#eras", label: "🧭 Eras" },
+            { href: "#themes", label: "🧩 Themes" },
+            { href: "#drivers", label: "⚙️ Drivers" },
+            { href: "#future", label: "🔮 Outlook" },
+            { href: "#resources", label: "📚 Resources" }
+          ],
+          timeline: {
+            kicker: "2. Timeline",
+            title: "Timeline",
+            intro:
+              "Click any row to load a deeper spotlight card on the right. The era buttons above now jump directly into filtered timeline views with richer context.",
+            searchLabel: "Search",
+            searchPlaceholder: "Search milestones, labs, people, models, or concepts",
+            filterLabel: "Filter by Era",
+            toolbarTitle: "Quick scan table",
+            exploreButton: "✨ Click a row to explore",
+            resultCount: (n) => `Showing ${n} milestone${n === 1 ? "" : "s"}`,
+            heads: ["Year", "Milestone / Event", "Key Figures / Innovations", "Impact", "Resources"],
+            spotlightTitle: "Milestone Spotlight",
+            spotlightHint: "Filtered by era and row selection",
+            peopleTitle: "People in Focus",
+            blocks: {
+              figures: "Key Figures / Innovations",
+              impact: "Why It Mattered",
+              era: "Era Context"
+            },
+            empty: "No milestones match this filter. Try a broader term."
+          },
+          eras: {
+            kicker: "3. Layered Eras Breakdown",
+            title: "Seven Eras, Layer by Layer",
+            intro:
+              "Each era opens into milestone capsules with links, context, and a short deep-dive interpretation of what changed under the surface.",
+            expandAll: "Expand All",
+            collapseAll: "Collapse All",
+            deepDiveLabel: "Deep dive"
+          },
+          themes: {
+            kicker: "4. Evolution Themes",
+            title: "Paradigms That Took Turns Leading",
+            intro:
+              "AI history is also a contest between ideas about what intelligence fundamentally is: rules, representations, or scalable attention over vast data.",
+            infographics: "Infographics",
+            benchmarkButton: "Benchmarking Multi-model Agents",
+            tableTitle: "Symbolic AI vs. Connectionism vs. Transformers",
+            heads: ["Paradigm", "Core Idea", "Signature Tools", "Strengths", "Weak Spots"],
+            rows: [
+              [
+                "♟️ Symbolic AI",
+                "Intelligence as logic, search, and explicit rules.",
+                "Expert systems, theorem provers, planners.",
+                "Transparent reasoning in bounded domains.",
+                "Brittle in noisy and ambiguous real-world settings."
+              ],
+              [
+                "🧠 Connectionism",
+                "Intelligence as learned distributed representations.",
+                "Perceptrons, backprop, CNNs, RNNs.",
+                "Perception, pattern recognition, feature learning.",
+                "Data- and compute-hungry."
+              ],
+              [
+                "⚡ Transformers",
+                "Scale self-attention and pretraining across massive corpora.",
+                "GPT, BERT, Gemini, Claude, Llama, Grok.",
+                "Language, multimodality, code, retrieval, tool use.",
+                "Hallucinations, cost, energy, governance."
+              ]
+            ],
+            progressTitle: "Progress Bar",
+            progressBlock:
+              "1950s-80s   Symbolic AI         🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜\n1990s-00s   Statistical ML      🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜\n2010s       Deep Learning       🟧🟧🟧🟧🟧🟧🟧🟧⬜⬜\n2020s       Transformers/Agents 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥",
+            progressIntro:
+              "Earlier paradigms did not disappear. They were absorbed, combined, or pushed into supporting roles as the frontier shifted."
+          },
+          drivers: {
+            kicker: "5. Key Drivers of Evolution",
+            title: "Why AI Kept Accelerating",
+            intro:
+              "No single breakthrough explains AI's rise. Progress came from stacked multipliers: better chips, more data, stronger algorithms, richer capital pipelines, and constant pressure from failure modes and social backlash.",
+            cards: [
+              {
+                title: "🖥️ Hardware",
+                body: "From mainframes to GPUs, TPUs, and giant training clusters, hardware made once-impossible models trainable and deployable."
+              },
+              {
+                title: "🌍 Data Explosion",
+                body: "The web, code, media archives, and human interaction logs fed increasingly general learning systems."
+              },
+              {
+                title: "🧮 Algorithms",
+                body: "Backpropagation, convolution, RL, self-supervision, transformers, retrieval, and tool use kept removing bottlenecks."
+              },
+              {
+                title: "💸 Funding & Platforms",
+                body: "OpenAI, Google DeepMind, Anthropic, Meta, xAI, and open ecosystems industrialized AI research and deployment."
+              },
+              {
+                title: "⚖️ Friction & Constraints",
+                body: "AI winters, bias, hallucinations, energy costs, copyright fights, and regulation forced the field to mature."
+              }
+            ]
+          },
+          future: {
+            kicker: "6. Future Outlook to 2030",
+            title: "Short-Term Futures, Responsibly Speculative",
+            intro: "This section is deliberately forward-looking.",
+            copy:
+              "By <code>2030</code>, the biggest shift may be cultural as much as technical: AI systems will be judged less by dazzling demos and more by whether they can complete long, messy workflows reliably. <strong>First, agents will become normal interfaces to software</strong>, especially where models can browse, code, search, and coordinate tools (<a href=\"https://openai.com/index/introducing-o3-and-o4-mini/\">OpenAI o3/o4-mini</a>, <a href=\"https://www.anthropic.com/news/claude-opus-4-6\">Claude Opus 4.6</a>, <a href=\"https://blog.google/products-and-platforms/products/gemini/gemini-3/\">Gemini 3</a>). <strong>Second, governance will become operational infrastructure</strong>, not abstract ethics, through frameworks like the <a href=\"https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai\">EU AI Act</a> and the <a href=\"https://www.nist.gov/itl/ai-risk-management-framework\">NIST AI RMF</a>. <strong>Third, the market will remain split between giant closed platforms and powerful open-weight ecosystems</strong>, especially as models like <a href=\"https://arxiv.org/abs/2501.12948\">DeepSeek-R1</a> and the <a href=\"https://about.fb.com/news/2023/07/llama-2/\">Llama family</a> keep expanding the open side of the frontier.",
+            pointsTitle: "Three Bold Predictions",
+            points: [
+              {
+                title: "1. Agents will outrank chatbots.",
+                body: "High-value systems will win on delegated work, not only on conversational polish."
+              },
+              {
+                title: "2. Compliance will become product design.",
+                body: "Safety, provenance, logging, and model governance will be visible product features."
+              },
+              {
+                title: "3. “AGI” will likely arrive as a continuum, not a single date.",
+                body: "Capability cliffs may feel dramatic, but social and scientific consensus will lag behind practice."
+              }
+            ]
+          },
+          resources: {
+            kicker: "7. Resources Hub",
+            title: "10 Must-Reads, Papers, and Videos",
+            intro:
+              "A compact source pack for readers who want to move from historical scanning into papers, documentaries, and policy material without unnecessary friction.",
+            footerCta: "Please take the session on Digital Transformation before diving into AI",
+            backToTop: "↑ Back to Top"
+          }
+        },
+        es: {
+          heroEyebrow: "AI History",
+          heroTitle: "Historia de la Inteligencia Artificial",
+          heroIntro1:
+            "La inteligencia artificial comenzó como un desafío filosófico y terminó convirtiéndose en una de las tecnologías definitorias de la civilización moderna. Lo que empezó con lógica, cibernética y experimentos mentales hoy impulsa asistentes multimodales, descubrimiento científico, generación de código, búsqueda, robótica y un debate global sobre seguridad, trabajo, copyright y AGI.",
+          heroIntro2:
+            "La historia no es lineal. La IA se enciende, se estanca, se reinventa y vuelve a despegar mediante nuevas combinaciones de datos, cómputo, algoritmos y capital. Usa los botones por era para saltar a los puntos de inflexión y cargar el panel destacado de la derecha.",
+          metrics: [
+            {
+              label: "Alcance temporal",
+              value: "80+ años",
+              sub: "Desde las primeras neuronas matemáticas hasta agentes, sistemas multimodales y gobernanza de IA."
+            },
+            {
+              label: "Cambios de paradigma",
+              value: "3 olas mayores",
+              sub: "IA simbólica, aprendizaje estadístico/profundo y transformers evolucionando hacia agentes."
+            },
+            {
+              label: "Inflexión pública",
+              value: "2022",
+              sub: "ChatGPT convirtió la IA de frontera en una interfaz de uso masivo."
+            },
+            {
+              label: "Foco de frontera",
+              value: "Razonar + actuar",
+              sub: "La frontera actual mezcla razonamiento, herramientas, presión open-weight y regulación."
+            }
+          ],
+          nav: [
+            { href: "#timeline", label: "📍 Línea de tiempo" },
+            { href: "#eras", label: "🧭 Eras" },
+            { href: "#themes", label: "🧩 Temas" },
+            { href: "#drivers", label: "⚙️ Impulsores" },
+            { href: "#future", label: "🔮 Perspectiva" },
+            { href: "#resources", label: "📚 Recursos" }
+          ],
+          timeline: {
+            kicker: "2. Timeline",
+            title: "Timeline",
+            intro:
+              "Haz clic en cualquier fila para cargar una tarjeta más profunda en el panel derecho. Los botones de era de arriba ahora saltan directamente a vistas filtradas con más contexto.",
+            searchLabel: "Buscar",
+            searchPlaceholder: "Buscar hitos, laboratorios, personas, modelos o conceptos",
+            filterLabel: "Filtrar por era",
+            toolbarTitle: "Tabla de lectura rápida",
+            exploreButton: "✨ Haz clic en una fila para explorar",
+            resultCount: (n) => `Mostrando ${n} hito${n === 1 ? "" : "s"}`,
+            heads: ["Año", "Hito / Evento", "Figuras clave / Innovaciones", "Impacto", "Recursos"],
+            spotlightTitle: "Panel destacado",
+            spotlightHint: "Filtrado por era y selección de fila",
+            peopleTitle: "Personas destacadas",
+            blocks: {
+              figures: "Figuras clave / Innovaciones",
+              impact: "Por qué importó",
+              era: "Contexto de la era"
+            },
+            empty: "Ningún hito coincide con este filtro. Prueba un término más amplio."
+          },
+          eras: {
+            kicker: "3. Desglose por eras",
+            title: "Siete eras, capa por capa",
+            intro:
+              "Cada era se abre en cápsulas de hitos con enlaces, contexto y una breve lectura de lo que cambió bajo la superficie.",
+            expandAll: "Expandir todo",
+            collapseAll: "Contraer todo",
+            deepDiveLabel: "Lectura profunda"
+          },
+          themes: {
+            kicker: "4. Temas de evolución",
+            title: "Paradigmas que fueron liderando por turnos",
+            intro:
+              "La historia de la IA también es una competencia entre ideas sobre qué es realmente la inteligencia: reglas, representaciones o atención escalable sobre enormes volúmenes de datos.",
+            infographics: "Infographics",
+            benchmarkButton: "Benchmarking Multi-model Agents",
+            tableTitle: "IA simbólica vs. conexionismo vs. transformers",
+            heads: ["Paradigma", "Idea central", "Herramientas", "Fortalezas", "Debilidades"],
+            rows: [
+              [
+                "♟️ IA simbólica",
+                "La inteligencia como lógica, búsqueda y reglas explícitas.",
+                "Sistemas expertos, demostradores, planificadores.",
+                "Razonamiento transparente en dominios acotados.",
+                "Fragilidad ante entornos ruidosos y ambiguos."
+              ],
+              [
+                "🧠 Conexionismo",
+                "La inteligencia como representaciones distribuidas aprendidas.",
+                "Perceptrones, retropropagación, CNNs, RNNs.",
+                "Percepción, reconocimiento de patrones, aprendizaje de rasgos.",
+                "Necesita muchos datos y cómputo."
+              ],
+              [
+                "⚡ Transformers",
+                "Escalar autoatención y preentrenamiento sobre corpus masivos.",
+                "GPT, BERT, Gemini, Claude, Llama, Grok.",
+                "Lenguaje, multimodalidad, código, recuperación y herramientas.",
+                "Alucinaciones, costo, energía y gobernanza."
+              ]
+            ],
+            progressTitle: "Barra de progreso",
+            progressBlock:
+              "1950s-80s   IA simbólica         🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜\n1990s-00s   ML estadístico      🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜\n2010s       Deep Learning       🟧🟧🟧🟧🟧🟧🟧🟧⬜⬜\n2020s       Transformers/Agents 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥",
+            progressIntro:
+              "Los paradigmas anteriores no desaparecieron. Fueron absorbidos, combinados o empujados a roles de soporte a medida que la frontera se desplazó."
+          },
+          drivers: {
+            kicker: "5. Impulsores clave de la evolución",
+            title: "Por qué la IA siguió acelerándose",
+            intro:
+              "Ningún avance aislado explica el ascenso de la IA. El progreso vino de multiplicadores apilados: mejores chips, más datos, algoritmos más potentes, capital más abundante y presión constante por fallos y rechazo social.",
+            cards: [
+              {
+                title: "🖥️ Hardware",
+                body: "De los mainframes a GPU, TPU y grandes clústeres de entrenamiento, el hardware hizo entrenables modelos antes imposibles."
+              },
+              {
+                title: "🌍 Explosión de datos",
+                body: "La web, el código, los archivos multimedia y los registros de interacción humana alimentaron sistemas cada vez más generales."
+              },
+              {
+                title: "🧮 Algoritmos",
+                body: "Retropropagación, convolución, RL, autosupervisión, transformers, retrieval y uso de herramientas fueron eliminando cuellos de botella."
+              },
+              {
+                title: "💸 Financiación y plataformas",
+                body: "OpenAI, Google DeepMind, Anthropic, Meta, xAI y los ecosistemas abiertos industrializaron la investigación y el despliegue."
+              },
+              {
+                title: "⚖️ Fricción y restricciones",
+                body: "Los inviernos de la IA, el sesgo, las alucinaciones, los costos energéticos, los conflictos de copyright y la regulación obligaron al campo a madurar."
+              }
+            ]
+          },
+          future: {
+            kicker: "6. Perspectiva futura hacia 2030",
+            title: "Futuros de corto plazo, con especulación responsable",
+            intro: "Esta sección es deliberadamente prospectiva.",
+            copy:
+              "Hacia <code>2030</code>, el mayor cambio puede ser cultural tanto como técnico: los sistemas de IA serán juzgados menos por demos brillantes y más por si completan flujos largos y desordenados con fiabilidad. <strong>Primero, los agentes se volverán interfaces normales del software</strong>, especialmente donde los modelos pueden navegar, programar, buscar y coordinar herramientas (<a href=\"https://openai.com/index/introducing-o3-and-o4-mini/\">OpenAI o3/o4-mini</a>, <a href=\"https://www.anthropic.com/news/claude-opus-4-6\">Claude Opus 4.6</a>, <a href=\"https://blog.google/products-and-platforms/products/gemini/gemini-3/\">Gemini 3</a>). <strong>Segundo, la gobernanza se volverá infraestructura operativa</strong>, no ética abstracta, mediante marcos como la <a href=\"https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai\">Ley de IA de la UE</a> y el <a href=\"https://www.nist.gov/itl/ai-risk-management-framework\">NIST AI RMF</a>. <strong>Tercero, el mercado seguirá dividido entre plataformas cerradas gigantes y ecosistemas open-weight poderosos</strong>, especialmente a medida que modelos como <a href=\"https://arxiv.org/abs/2501.12948\">DeepSeek-R1</a> y la familia <a href=\"https://about.fb.com/news/2023/07/llama-2/\">Llama</a> continúen ampliando el lado abierto de la frontera.",
+            pointsTitle: "Tres predicciones fuertes",
+            points: [
+              {
+                title: "1. Los agentes superarán a los chatbots.",
+                body: "Los sistemas de mayor valor ganarán por trabajo delegado, no solo por pulido conversacional."
+              },
+              {
+                title: "2. El cumplimiento será diseño de producto.",
+                body: "Seguridad, procedencia, registros y gobernanza de modelos serán rasgos visibles del producto."
+              },
+              {
+                title: "3. “AGI” probablemente llegará como un continuo, no como una fecha única.",
+                body: "Los saltos de capacidad pueden sentirse dramáticos, pero el consenso social y científico irá por detrás."
+              }
+            ]
+          },
+          resources: {
+            kicker: "7. Centro de recursos",
+            title: "10 lecturas, papers y videos imprescindibles",
+            intro:
+              "Un paquete compacto de fuentes para quienes quieran pasar de una lectura histórica rápida a papers, documentales y materiales de política tecnológica.",
+            footerCta: "Please take the session on Digital Transformation before diving into AI",
+            backToTop: "↑ Volver arriba"
+          }
+        }
+      };
+
+      const resourcesData = [
+        {
+          icon: "📄",
+          title: { en: "Turing 1950", es: "Turing 1950" },
+          body: {
+            en: "The foundational essay that reframed machine intelligence as a testable behavioral question.",
+            es: "El ensayo fundacional que reformuló la inteligencia de las máquinas como una pregunta conductual comprobable."
+          },
+          links: [{ label: "Paper", url: "https://academic.oup.com/mind/article/LIX/236/433/986238" }]
+        },
+        {
+          icon: "🏛️",
+          title: { en: "Dartmouth Proposal", es: "Propuesta de Dartmouth" },
+          body: {
+            en: "The document that named artificial intelligence and launched the field's formal ambition.",
+            es: "El documento que nombró a la inteligencia artificial y lanzó la ambición formal del campo."
+          },
+          links: [
+            {
+              label: "Proposal PDF",
+              url: "https://commons.wikimedia.org/wiki/File:A_Proposal_for_the_Dartmouth_Summer_Research_Project_on_Artificial_Intelligence,_by_John_McCarthy_et_al,_1955.pdf"
+            }
+          ]
+        },
+        {
+          icon: "💬",
+          title: { en: "ELIZA", es: "ELIZA" },
+          body: {
+            en: "A classic reminder that chatbot illusion and human projection long predate modern LLMs.",
+            es: "Un recordatorio clásico de que la ilusión del chatbot y la proyección humana preceden con mucho a los LLM modernos."
+          },
+          links: [{ label: "ELIZA", url: "https://en.wikipedia.org/wiki/ELIZA" }]
+        },
+        {
+          icon: "🖼️",
+          title: { en: "AlexNet", es: "AlexNet" },
+          body: {
+            en: "The benchmark result that made deep learning impossible to ignore.",
+            es: "El resultado de benchmark que volvió imposible ignorar el aprendizaje profundo."
+          },
+          links: [
+            {
+              label: "Paper",
+              url: "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks"
+            }
+          ]
+        },
+        {
+          icon: "🎬",
+          title: { en: "AlphaGo Documentary", es: "Documental AlphaGo" },
+          body: {
+            en: "A cinematic window into one of AI's most iconic public breakthroughs.",
+            es: "Una ventana cinematográfica a uno de los avances públicos más icónicos de la IA."
+          },
+          links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=WXuK6gekU1Y" }]
+        },
+        {
+          icon: "⚡",
+          title: { en: "Transformers", es: "Transformers" },
+          body: {
+            en: "The paper that changed language modeling and eventually most of modern generative AI.",
+            es: "El paper que cambió el modelado del lenguaje y, con el tiempo, gran parte de la IA generativa moderna."
+          },
+          links: [{ label: "Paper", url: "https://arxiv.org/abs/1706.03762" }]
+        },
+        {
+          icon: "🧠",
+          title: { en: "GPT-3", es: "GPT-3" },
+          body: {
+            en: "A scaling-era paper that helped turn prompting into a usable interface.",
+            es: "Un paper de la era del escalado que ayudó a convertir el prompting en una interfaz utilizable."
+          },
+          links: [{ label: "Paper", url: "https://arxiv.org/abs/2005.14165" }]
+        },
+        {
+          icon: "🧬",
+          title: { en: "AlphaFold", es: "AlphaFold" },
+          body: {
+            en: "One of the clearest examples of AI becoming a scientific discovery instrument.",
+            es: "Uno de los ejemplos más claros de la IA convirtiéndose en un instrumento de descubrimiento científico."
+          },
+          links: [{ label: "DeepMind", url: "https://deepmind.google/science/alphafold/" }]
+        },
+        {
+          icon: "🌐",
+          title: { en: "ChatGPT Launch", es: "Lanzamiento de ChatGPT" },
+          body: {
+            en: "The product moment that pushed generative AI into daily public consciousness.",
+            es: "El momento de producto que llevó la IA generativa a la conciencia pública cotidiana."
+          },
+          links: [{ label: "OpenAI", url: "https://openai.com/index/chatgpt" }]
+        },
+        {
+          icon: "⚖️",
+          title: { en: "EU AI Act", es: "Ley de IA de la UE" },
+          body: {
+            en: "A key policy anchor for understanding the regulation era of advanced AI systems.",
+            es: "Un punto de anclaje clave para entender la era regulatoria de los sistemas avanzados de IA."
+          },
+          links: [
+            { label: "Act Enters Force", url: "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en" },
+            { label: "Timeline", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" }
+          ]
+        }
+      ];
+
+      let currentLang = "en";
+      let activeEra = "all";
+      let activePreview = previewCards[0].id;
+      let selectedMilestoneId = previewCards[0].milestoneId;
+      let searchTerm = "";
+
+      const langButtons = {
+        en: document.getElementById("langEn"),
+        es: document.getElementById("langEs")
+      };
+
+      const nodes = {
+        heroEyebrow: document.getElementById("heroEyebrow"),
+        heroTitle: document.getElementById("heroTitle"),
+        heroIntro1: document.getElementById("heroIntro1"),
+        heroIntro2: document.getElementById("heroIntro2"),
+        heroMetrics: document.getElementById("heroMetrics"),
+        previewButtons: document.getElementById("previewButtons"),
+        heroPreview: document.getElementById("heroPreview"),
+        navLinks: document.getElementById("navLinks"),
+        timelineKicker: document.getElementById("timelineKicker"),
+        timelineTitle: document.getElementById("timelineTitle"),
+        timelineIntro: document.getElementById("timelineIntro"),
+        searchLabel: document.getElementById("searchLabel"),
+        timelineSearch: document.getElementById("timelineSearch"),
+        filterLabel: document.getElementById("filterLabel"),
+        filterRow: document.getElementById("filterRow"),
+        tableToolbarTitle: document.getElementById("tableToolbarTitle"),
+        tableResultCount: document.getElementById("tableResultCount"),
+        exploreButton: document.getElementById("exploreButton"),
+        tableHeadYear: document.getElementById("tableHeadYear"),
+        tableHeadEvent: document.getElementById("tableHeadEvent"),
+        tableHeadFigures: document.getElementById("tableHeadFigures"),
+        tableHeadImpact: document.getElementById("tableHeadImpact"),
+        tableHeadResources: document.getElementById("tableHeadResources"),
+        timelineBody: document.getElementById("timelineBody"),
+        spotlightToolbarTitle: document.getElementById("spotlightToolbarTitle"),
+        spotlightToolbarHint: document.getElementById("spotlightToolbarHint"),
+        spotlightBody: document.getElementById("spotlightBody"),
+        erasKicker: document.getElementById("erasKicker"),
+        erasTitle: document.getElementById("erasTitle"),
+        erasIntro: document.getElementById("erasIntro"),
+        expandAllButton: document.getElementById("expandAllButton"),
+        collapseAllButton: document.getElementById("collapseAllButton"),
+        erasGrid: document.getElementById("erasGrid"),
+        themesKicker: document.getElementById("themesKicker"),
+        themesTitle: document.getElementById("themesTitle"),
+        themesIntro: document.getElementById("themesIntro"),
+        infographicsLabel: document.getElementById("infographicsLabel"),
+        benchmarkButton: document.getElementById("benchmarkButton"),
+        themesTableTitle: document.getElementById("themesTableTitle"),
+        themeHeadParadigm: document.getElementById("themeHeadParadigm"),
+        themeHeadIdea: document.getElementById("themeHeadIdea"),
+        themeHeadTools: document.getElementById("themeHeadTools"),
+        themeHeadStrengths: document.getElementById("themeHeadStrengths"),
+        themeHeadWeaknesses: document.getElementById("themeHeadWeaknesses"),
+        themeTableBody: document.getElementById("themeTableBody"),
+        progressTitle: document.getElementById("progressTitle"),
+        progressBlock: document.getElementById("progressBlock"),
+        progressIntro: document.getElementById("progressIntro"),
+        driversKicker: document.getElementById("driversKicker"),
+        driversTitle: document.getElementById("driversTitle"),
+        driversIntro: document.getElementById("driversIntro"),
+        driversGrid: document.getElementById("driversGrid"),
+        futureKicker: document.getElementById("futureKicker"),
+        futureTitle: document.getElementById("futureTitle"),
+        futureIntro: document.getElementById("futureIntro"),
+        futureCopy: document.getElementById("futureCopy"),
+        futurePointsTitle: document.getElementById("futurePointsTitle"),
+        futurePoints: document.getElementById("futurePoints"),
+        resourcesKicker: document.getElementById("resourcesKicker"),
+        resourcesTitle: document.getElementById("resourcesTitle"),
+        resourcesIntro: document.getElementById("resourcesIntro"),
+        resourcesGrid: document.getElementById("resourcesGrid"),
+        footerCta: document.getElementById("footerCta"),
+        backToTop: document.getElementById("backToTop")
+      };
+
+      const eraOrder = ["foundations", "birth", "winters", "ml-rise", "deep-learning", "generative", "frontier"];
+
+      const filterLabels = {
+        en: {
+          all: "🌈 All Eras",
+          foundations: "🏛️ Foundations",
+          birth: "🧠 Birth of AI",
+          winters: "❄️ Winters",
+          "ml-rise": "📈 ML Rise",
+          "deep-learning": "🔥 Deep Learning",
+          generative: "🌐 Generative",
+          frontier: "⚡ Frontier"
+        },
+        es: {
+          all: "🌈 Todas las eras",
+          foundations: "🏛️ Fundamentos",
+          birth: "🧠 Nacimiento",
+          winters: "❄️ Inviernos",
+          "ml-rise": "📈 Ascenso del ML",
+          "deep-learning": "🔥 Deep Learning",
+          generative: "🌐 Generativa",
+          frontier: "⚡ Frontera"
+        }
+      };
+
+      function eraLabel(eraKey) {
+        const map = {
+          foundations: eraBreakdowns.foundations.title[currentLang],
+          birth: eraBreakdowns.birth.title[currentLang],
+          winters: eraBreakdowns.winters.title[currentLang],
+          "ml-rise": eraBreakdowns.mlRise.title[currentLang],
+          "deep-learning": eraBreakdowns.deepLearning.title[currentLang],
+          generative: eraBreakdowns.generative.title[currentLang],
+          frontier: eraBreakdowns.frontier.title[currentLang]
+        };
+        return map[eraKey];
+      }
+
+      function getFilteredMilestones() {
+        return milestones.filter((item) => {
+          const matchesEra = activeEra === "all" || item.era === activeEra;
+          const haystack = [
+            item.year,
+            item.title[currentLang],
+            item.figures[currentLang],
+            item.impact[currentLang],
+            item.detail[currentLang],
+            item.people.map((key) => peopleCatalog[key]?.name || "").join(" ")
+          ]
+            .join(" ")
+            .toLowerCase();
+          const matchesSearch = haystack.includes(searchTerm.toLowerCase());
+          return matchesEra && matchesSearch;
+        });
+      }
+
+      function initials(name) {
+        return name
+          .split(" ")
+          .slice(0, 2)
+          .map((part) => part[0])
+          .join("")
+          .toUpperCase();
+      }
+
+      function renderHero() {
+        const langCopy = copy[currentLang];
+        nodes.heroEyebrow.textContent = langCopy.heroEyebrow;
+        nodes.heroTitle.textContent = langCopy.heroTitle;
+        nodes.heroIntro1.textContent = langCopy.heroIntro1;
+        nodes.heroIntro2.textContent = langCopy.heroIntro2;
+
+        nodes.heroMetrics.innerHTML = langCopy.metrics
+          .map(
+            (metric) => `
+              <article class="metric-card">
+                <div class="metric-label">${metric.label}</div>
+                <div class="metric-value">${metric.value}</div>
+                <div class="metric-sub">${metric.sub}</div>
+              </article>
+            `
+          )
+          .join("");
+
+        nodes.previewButtons.innerHTML = previewCards
+          .map(
+            (card) => `
+              <button class="preview-btn${card.id === activePreview ? " active" : ""}" type="button" data-preview="${card.id}">
+                ${card.label[currentLang]}
+              </button>
+            `
+          )
+          .join("");
+
+        nodes.previewButtons.querySelectorAll("[data-preview]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const previewId = button.getAttribute("data-preview");
+            const preview = previewCards.find((entry) => entry.id === previewId);
+            activePreview = previewId;
+            activeEra = preview.era;
+            selectedMilestoneId = preview.milestoneId;
+            renderHero();
+            renderFilters();
+            renderTimeline();
+            renderSpotlight();
+            document.getElementById("timeline").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        const activeCard = previewCards.find((entry) => entry.id === activePreview) || previewCards[0];
+        nodes.heroPreview.innerHTML = `
+          <h3>${activeCard.title[currentLang]}</h3>
+          <p>${activeCard.text[currentLang]}</p>
+          <div class="hero-preview-meta">
+            ${activeCard.chips[currentLang].map((chip) => `<span class="meta-pill">${chip}</span>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderNav() {
+        nodes.navLinks.innerHTML = copy[currentLang].nav
+          .map((item) => `<a class="nav-link" href="${item.href}">${item.label}</a>`)
+          .join("");
+      }
+
+      function renderTimelineHeaders() {
+        const timelineCopy = copy[currentLang].timeline;
+        nodes.timelineKicker.textContent = timelineCopy.kicker;
+        nodes.timelineTitle.textContent = timelineCopy.title;
+        nodes.timelineIntro.textContent = timelineCopy.intro;
+        nodes.searchLabel.textContent = timelineCopy.searchLabel;
+        nodes.timelineSearch.placeholder = timelineCopy.searchPlaceholder;
+        nodes.filterLabel.textContent = timelineCopy.filterLabel;
+        nodes.tableToolbarTitle.textContent = timelineCopy.toolbarTitle;
+        nodes.exploreButton.textContent = timelineCopy.exploreButton;
+        nodes.tableHeadYear.textContent = timelineCopy.heads[0];
+        nodes.tableHeadEvent.textContent = timelineCopy.heads[1];
+        nodes.tableHeadFigures.textContent = timelineCopy.heads[2];
+        nodes.tableHeadImpact.textContent = timelineCopy.heads[3];
+        nodes.tableHeadResources.textContent = timelineCopy.heads[4];
+        nodes.spotlightToolbarTitle.textContent = timelineCopy.spotlightTitle;
+        nodes.spotlightToolbarHint.textContent = timelineCopy.spotlightHint;
+      }
+
+      function renderFilters() {
+        nodes.filterRow.innerHTML = ["all", ...eraOrder]
+          .map(
+            (key) => `
+              <button class="filter-chip${key === activeEra ? " active" : ""}" type="button" data-era="${key}">
+                ${filterLabels[currentLang][key]}
+              </button>
+            `
+          )
+          .join("");
+
+        nodes.filterRow.querySelectorAll("[data-era]").forEach((button) => {
+          button.addEventListener("click", () => {
+            activeEra = button.getAttribute("data-era");
+            const filtered = getFilteredMilestones();
+            if (filtered.length) {
+              selectedMilestoneId = filtered[0].id;
+            }
+            renderFilters();
+            renderTimeline();
+            renderSpotlight();
+          });
+        });
+      }
+
+      function renderTimeline() {
+        const filtered = getFilteredMilestones();
+        const timelineCopy = copy[currentLang].timeline;
+
+        if (!filtered.some((item) => item.id === selectedMilestoneId) && filtered.length) {
+          selectedMilestoneId = filtered[0].id;
+        }
+
+        let currentGroup = null;
+        nodes.timelineBody.innerHTML = "";
+
+        filtered.forEach((item) => {
+          if (currentGroup !== item.era) {
+            currentGroup = item.era;
+            const divider = document.createElement("tr");
+            divider.className = "era-divider";
+            divider.innerHTML = `<td colspan="5">${eraLabel(item.era)}</td>`;
+            nodes.timelineBody.appendChild(divider);
+          }
+
+          const row = document.createElement("tr");
+          row.className = "data-row" + (item.id === selectedMilestoneId ? " active" : "");
+          row.tabIndex = 0;
+          row.innerHTML = `
+            <td>
+              <span class="year-button${item.pivotal ? " pivotal" : ""}">
+                ${item.pivotal ? `<strong><code>${item.year}</code></strong>` : `<code>${item.year}</code>`}
+              </span>
+            </td>
+            <td>
+              <p class="row-title">${item.pivotal ? `<strong>${item.title[currentLang]}</strong>` : item.title[currentLang]}</p>
+              <div class="mini-copy">${item.detail[currentLang]}</div>
+            </td>
+            <td>${item.figures[currentLang]}</td>
+            <td>${item.impact[currentLang]}</td>
+            <td>
+              <div class="resource-stack">
+                ${item.resources.map((resource) => `<a class="link-pill" href="${resource.url}">${resource.label}</a>`).join("")}
+              </div>
+            </td>
+          `;
+
+          const activate = () => {
+            selectedMilestoneId = item.id;
+            renderTimeline();
+            renderSpotlight();
+          };
+
+          row.addEventListener("click", activate);
+          row.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              activate();
+            }
+          });
+
+          nodes.timelineBody.appendChild(row);
+        });
+
+        if (!filtered.length) {
+          const empty = document.createElement("tr");
+          empty.innerHTML = `<td colspan="5" style="padding: 22px; color: var(--muted);">${timelineCopy.empty}</td>`;
+          nodes.timelineBody.appendChild(empty);
+        }
+
+        nodes.tableResultCount.textContent = timelineCopy.resultCount(filtered.length);
+      }
+
+      function renderSpotlight() {
+        const item = milestones.find((entry) => entry.id === selectedMilestoneId) || milestones[0];
+        const timelineCopy = copy[currentLang].timeline;
+        const peopleHtml = item.people
+          .map((key) => {
+            const person = peopleCatalog[key];
+            if (!person) return "";
+            const avatar = person.image
+              ? `<img class="avatar" src="${person.image}" alt="${person.name}" loading="lazy" />`
+              : `<div class="avatar-fallback">${initials(person.name)}</div>`;
+            return `
+              <article class="person-card">
+                ${avatar}
+                <div>
+                  <div class="person-name">${person.link ? `<a href="${person.link}">${person.name}</a>` : person.name}</div>
+                  <div class="person-role">${person.role[currentLang]}</div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        nodes.spotlightBody.innerHTML = `
+          <span class="spotlight-year">${item.pivotal ? `<strong><code>${item.year}</code></strong>` : `<code>${item.year}</code>`}</span>
+          <h3>${item.title[currentLang]}</h3>
+          <div class="spotlight-text">${item.detail[currentLang]}</div>
+
+          <div class="spotlight-grid">
+            <div class="info-block">
+              <strong>${timelineCopy.blocks.figures}</strong>
+              <div>${item.figures[currentLang]}</div>
+            </div>
+            <div class="info-block">
+              <strong>${timelineCopy.blocks.impact}</strong>
+              <div>${item.impact[currentLang]}</div>
+            </div>
+            <div class="info-block">
+              <strong>${timelineCopy.blocks.era}</strong>
+              <div>${eraLabel(item.era)}</div>
+            </div>
+          </div>
+
+          <div class="spotlight-links" style="margin-top: 18px;">
+            ${item.resources.map((resource) => `<a class="link-pill" href="${resource.url}">${resource.label}</a>`).join("")}
+          </div>
+
+          ${
+            peopleHtml
+              ? `
+                <div style="margin-top: 20px;"><strong>${timelineCopy.peopleTitle}</strong></div>
+                <div class="people-grid">${peopleHtml}</div>
+              `
+              : ""
+          }
+        `;
+      }
+
+      function renderEras() {
+        const langEras = copy[currentLang].eras;
+        nodes.erasKicker.textContent = langEras.kicker;
+        nodes.erasTitle.textContent = langEras.title;
+        nodes.erasIntro.textContent = langEras.intro;
+        nodes.expandAllButton.textContent = langEras.expandAll;
+        nodes.collapseAllButton.textContent = langEras.collapseAll;
+
+        const ordered = [
+          eraBreakdowns.foundations,
+          eraBreakdowns.birth,
+          eraBreakdowns.winters,
+          eraBreakdowns.mlRise,
+          eraBreakdowns.deepLearning,
+          eraBreakdowns.generative,
+          eraBreakdowns.frontier
+        ];
+
+        nodes.erasGrid.innerHTML = ordered
+          .map((era) => {
+            const details = era.events
+              .map(
+                (event, index) => `
+                  <details class="sub-event"${index === 0 ? " open" : ""}>
+                    <summary>
+                      <div class="summary-main">
+                        <span class="year-pill"><code>${event.year}</code></span>
+                        <strong>${event.title[currentLang]}</strong>
+                      </div>
+                      <span class="summary-chevron">▶</span>
+                    </summary>
+                    <div class="sub-event-content">
+                      ${event.text[currentLang]}
+                      <div class="resource-links">
+                        ${event.links.map((link) => `<a class="link-pill" href="${link.url}">${link.label}</a>`).join("")}
+                      </div>
+                    </div>
+                  </details>
+                `
+              )
+              .join("");
+
+            return `
+              <article class="era-card">
+                <h3>${era.title[currentLang]}</h3>
+                <p class="era-summary">${era.summary[currentLang]}</p>
+                ${details}
+                <blockquote class="deep-dive"><strong>${langEras.deepDiveLabel}:</strong> ${era.deepDive[currentLang]}</blockquote>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderThemes() {
+        const data = copy[currentLang].themes;
+        nodes.themesKicker.textContent = data.kicker;
+        nodes.themesTitle.textContent = data.title;
+        nodes.themesIntro.textContent = data.intro;
+        nodes.infographicsLabel.textContent = data.infographics;
+        nodes.benchmarkButton.textContent = data.benchmarkButton;
+        nodes.themesTableTitle.textContent = data.tableTitle;
+        nodes.themeHeadParadigm.textContent = data.heads[0];
+        nodes.themeHeadIdea.textContent = data.heads[1];
+        nodes.themeHeadTools.textContent = data.heads[2];
+        nodes.themeHeadStrengths.textContent = data.heads[3];
+        nodes.themeHeadWeaknesses.textContent = data.heads[4];
+        nodes.themeTableBody.innerHTML = data.rows
+          .map(
+            (row) => `
+              <tr>
+                ${row.map((cell, index) => `<td>${index === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join("")}
+              </tr>
+            `
+          )
+          .join("");
+        nodes.progressTitle.textContent = data.progressTitle;
+        nodes.progressBlock.textContent = data.progressBlock;
+        nodes.progressIntro.textContent = data.progressIntro;
+      }
+
+      function renderDrivers() {
+        const data = copy[currentLang].drivers;
+        nodes.driversKicker.textContent = data.kicker;
+        nodes.driversTitle.textContent = data.title;
+        nodes.driversIntro.textContent = data.intro;
+        nodes.driversGrid.innerHTML = data.cards
+          .map(
+            (card) => `
+              <article class="driver-card">
+                <h3>${card.title}</h3>
+                <p>${card.body}</p>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      function renderFuture() {
+        const data = copy[currentLang].future;
+        nodes.futureKicker.textContent = data.kicker;
+        nodes.futureTitle.textContent = data.title;
+        nodes.futureIntro.textContent = data.intro;
+        nodes.futureCopy.innerHTML = data.copy;
+        nodes.futurePointsTitle.textContent = data.pointsTitle;
+        nodes.futurePoints.innerHTML = data.points
+          .map(
+            (point) => `
+              <div class="future-point">
+                <strong>${point.title}</strong>
+                <div>${point.body}</div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function renderResources() {
+        const data = copy[currentLang].resources;
+        nodes.resourcesKicker.textContent = data.kicker;
+        nodes.resourcesTitle.textContent = data.title;
+        nodes.resourcesIntro.textContent = data.intro;
+        nodes.resourcesGrid.innerHTML = resourcesData
+          .map(
+            (resource) => `
+              <article class="resource-card">
+                <div class="resource-header">
+                  <div class="resource-icon">${resource.icon}</div>
+                  <h3>${resource.title[currentLang]}</h3>
+                </div>
+                <p style="margin-top: 10px;">${resource.body[currentLang]}</p>
+                <div class="resource-links" style="margin-top: 14px;">
+                  ${resource.links.map((link) => `<a class="link-pill" href="${link.url}">${link.label}</a>`).join("")}
+                </div>
+              </article>
+            `
+          )
+          .join("");
+        nodes.footerCta.textContent = data.footerCta;
+        nodes.backToTop.textContent = data.backToTop;
+      }
+
+      function renderLanguageState() {
+        Object.entries(langButtons).forEach(([lang, button]) => {
+          button.classList.toggle("active", lang === currentLang);
+        });
+        document.documentElement.lang = currentLang === "en" ? "en" : "es";
+      }
+
+      function renderAll() {
+        renderLanguageState();
+        renderHero();
+        renderNav();
+        renderTimelineHeaders();
+        renderFilters();
+        renderTimeline();
+        renderSpotlight();
+        renderEras();
+        renderThemes();
+        renderDrivers();
+        renderFuture();
+        renderResources();
+        setExternalLinks();
+      }
+
+      function setExternalLinks() {
+        document.querySelectorAll('a[href^="http"]').forEach((link) => {
+          link.target = "_blank";
+          link.rel = "noreferrer";
+        });
+      }
+
+      function focusFirstVisibleRow() {
+        const firstRow = nodes.timelineBody.querySelector(".data-row");
+        if (firstRow) {
+          firstRow.focus();
+          firstRow.click();
+          document.getElementById("timeline").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      Object.values(langButtons).forEach((button) => {
+        button.addEventListener("click", () => {
+          currentLang = button.getAttribute("data-lang");
+          renderAll();
+        });
+      });
+
+      nodes.timelineSearch.addEventListener("input", (event) => {
+        searchTerm = event.target.value.trim();
+        renderTimeline();
+        renderSpotlight();
+      });
+
+      nodes.expandAllButton.addEventListener("click", () => {
+        document.querySelectorAll(".sub-event").forEach((detail) => {
+          detail.open = true;
+        });
+      });
+
+      nodes.collapseAllButton.addEventListener("click", () => {
+        document.querySelectorAll(".sub-event").forEach((detail) => {
+          detail.open = false;
+        });
+      });
+
+      nodes.exploreButton.addEventListener("click", focusFirstVisibleRow);
+
+      renderAll();
+    </script>
+  </body>
+</html>
